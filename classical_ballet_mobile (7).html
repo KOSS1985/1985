@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#080c18">
+<title>Classical Ballet Multimedia Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+/* Offline font fallbacks for Safari file:// */
+@font-face {
+  font-family: 'Cinzel';
+  src: local('Palatino'), local('Georgia'), local('Times New Roman');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: local('Georgia'), local('Palatino'), local('Times New Roman');
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: local('Georgia'), local('Palatino'), local('Times New Roman');
+  font-display: swap;
+  font-style: italic;
+}
+
+:root {
+  --navy: #080c18;
+  --deep-blue: #0f1630;
+  --royal: #1a2660;
+  --cobalt: #2540a8;
+  --gold-1: #b8892a;
+  --gold-2: #e8c86a;
+  --gold-3: #f5e0a0;
+  --gold-grad: linear-gradient(135deg, #b8892a 0%, #e8c86a 45%, #f5e0a0 65%, #d4a840 100%);
+  --gold-grad-h: linear-gradient(135deg, #d4a840 0%, #f5e0a0 50%, #e8c86a 100%);
+  --gold-text: linear-gradient(135deg, #c9983a 0%, #f0d070 50%, #e8c060 100%);
+  --ivory: #f5f0e8;
+  --text-light: #c8c2b8;
+  --accent: #7a9cd4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; background-color: #080c18; overflow-x: hidden; }
+body {
+  background: var(--navy);
+  background-color: #080c18;
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+/* cursor:none only on desktop — see cursor CSS above */
+
+/* ─ Cursor ─ */
+.cursor { display:none; width:8px; height:8px; border-radius:50%; position:fixed; pointer-events:none; z-index:9999;
+  transform:translate(-50%,-50%); background: var(--gold-2); }
+.cursor-ring { display:none; width:38px; height:38px; border-radius:50%; position:fixed; pointer-events:none; z-index:9998;
+  transform:translate(-50%,-50%); border:1px solid rgba(232,200,106,0.35); transition:transform 0.3s ease; }
+@media (hover:hover) and (pointer:fine) {
+  body { cursor:none; }
+  .cursor, .cursor-ring { display:block; }
+}
+
+/* ─ Noise ─ */
+body::before { content:''; position:fixed; inset:0; pointer-events:none !important; z-index:1; opacity:0.25;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); }
+
+/* ─ Gold utility ─ */
+.gold-text { background: var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.gold-line { height:1px; background: var(--gold-grad); }
+.gold-border { border:1px solid transparent; background: linear-gradient(var(--navy),var(--navy)) padding-box, var(--gold-grad) border-box; }
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr;
+  position: relative;
+  /* overflow:hidden removed — was creating stacking context covering nav in Safari iOS */
+  background: linear-gradient(160deg, #080c18 0%, #0d1535 40%, #111b45 70%, #080c18 100%);
+}
+.hero::after {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 70% at 75% 55%, rgba(37,64,168,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 85%, rgba(184,137,42,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 10%, rgba(37,64,168,0.1) 0%, transparent 50%);
+  pointer-events:none;
+}
+
+.hero-inner {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 84px);
+  position:relative;
+  background: transparent;
+}
+
+/* ─ Nav ─ */
+nav {
+  padding: 28px 80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom: 1px solid rgba(232,200,106,0.12);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9990;
+  background: #080c18;
+  padding-top: 28px;
+}
+/* backdrop-filter only on desktop — on mobile creates stacking context blocking taps */
+@media (min-width: 1101px) {
+  nav { background: rgba(8,12,24,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+}
+.nav-logo-text {
+  font-family:'Cinzel', serif;
+  font-size:13px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a {
+  font-family:'Cinzel', serif;
+  font-size:11px;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color: var(--text-light);
+  text-decoration:none;
+  transition:color 0.3s;
+}
+.nav-links a:hover { color: var(--gold-2); }
+.nav-cta {
+  font-family:'Cinzel', serif;
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  padding: 10px 28px;
+  background: var(--gold-grad);
+  color: var(--navy);
+  border:none; cursor:pointer;
+  text-decoration:none;
+  font-weight:600;
+  transition: filter 0.3s, transform 0.2s;
+}
+.nav-cta:hover { filter:brightness(1.1); transform:translateY(-1px); }
+
+/* ─ Hero Left ─ */
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 60px 60px 80px 80px;
+  position:relative;
+  background: transparent;
+}
+.eyebrow {
+  font-family:'Cinzel', serif;
+  font-size:9px;
+  letter-spacing:0.4em;
+  text-transform:uppercase;
+  margin-bottom:36px;
+  display:flex; align-items:center; gap:16px;
+  
+}
+.eyebrow span { background: var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.eyebrow::before { content:''; width:36px; height:1px; background: var(--gold-grad); }
+
+.hero-logo {
+  width: 340px;
+  margin-bottom: 44px;
+  
+  filter: drop-shadow(0 0 40px rgba(232,200,106,0.18));
+}
+
+.hero-desc {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:20px;
+  font-weight:300;
+  line-height:1.7;
+  color: var(--text-light);
+  max-width:440px;
+  margin-bottom:52px;
+  
+}
+.hero-desc strong {
+  font-style:normal;
+  font-weight:600;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+
+.hero-btns {
+  display:flex; gap:16px; flex-wrap:wrap;
+  
+}
+.btn-gold {
+  font-family:'Cinzel', serif;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:15px 38px;
+  background: var(--gold-grad);
+  color: var(--navy);
+  border:none; cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+  display:inline-block;
+  transition: filter 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+.btn-gold:hover { filter:brightness(1.12); transform:translateY(-2px); box-shadow: 0 14px 40px rgba(232,200,106,0.3); }
+.btn-outline {
+  font-family:'Cinzel', serif;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:14px 38px;
+  background:transparent;
+  color: var(--ivory);
+  border:1px solid rgba(232,200,106,0.3);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.btn-outline:hover { border-color: var(--gold-2); color: var(--gold-2); background: rgba(232,200,106,0.05); }
+
+/* ─ Hero Right ─ */
+.hero-right {
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.hero-orb {
+  position:absolute;
+  border-radius:50%;
+  border: 1px solid rgba(232,200,106,0.12);
+}
+.hero-orb:nth-child(1) { width:420px; height:420px; top:50%; left:50%; transform:translate(-50%,-50%); animation: spin 28s linear infinite; }
+.hero-orb:nth-child(2) { width:600px; height:600px; top:50%; left:50%; transform:translate(-50%,-50%); animation: spin 45s linear infinite reverse; border-color:rgba(122,156,212,0.07); }
+.hero-orb:nth-child(3) { width:280px; height:280px; top:50%; left:50%; transform:translate(-50%,-50%); animation: spin 18s linear infinite; border-style:dashed; border-color:rgba(232,200,106,0.07); }
+
+.hero-centerpiece {
+  position:relative; text-align:center;
+  
+}
+.hero-show-title {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:58px;
+  font-weight:600;
+  line-height:1;
+  color: var(--ivory);
+  text-shadow: 0 0 80px rgba(232,200,106,0.25);
+  margin-bottom:8px;
+  letter-spacing:0.05em;
+}
+.hero-show-sub {
+  font-family: 'Cinzel', serif;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 28px;
+}
+.hero-badge {
+  display:inline-block;
+  font-family:'Cinzel', serif;
+  font-size:9px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  padding: 8px 24px;
+  border: 1px solid rgba(232,200,106,0.35);
+  color: var(--text-light);
+  margin: 8px auto 0;
+}
+
+
+.hero-cities {
+  font-family:'Cinzel', serif;
+  font-style:normal;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color: var(--ivory);
+  opacity:1;
+  margin-top:12px;
+  line-height:2;
+  text-align:center;
+}
+/* ═══════════════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════════════ */
+.marquee-wrap {
+  padding:13px 0;
+  overflow:hidden;
+  border-top: 1px solid rgba(232,200,106,0.18);
+  border-bottom: 1px solid rgba(232,200,106,0.18);
+  background: #0d1535;
+  background: rgba(13,21,53,0.98);
+}
+.marquee-track { display:flex; align-items:center; animation: marquee 22s linear infinite; white-space:nowrap; }
+.marquee-item {
+  font-family:'Cinzel', serif;
+  font-size:9.5px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  padding:0 28px;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  display:inline-flex; align-items:center; vertical-align:middle; line-height:1;
+}
+.marquee-sep {
+  padding:0 4px;
+  color: rgba(232,200,106,0.5);
+  display:inline-flex; align-items:center; vertical-align:middle;
+  font-size:10px; line-height:1;
+}
+
+/* ═══════════════════════════════════════════════
+   VIDEO SECTION
+═══════════════════════════════════════════════ */
+.video-section {
+  padding: 120px 80px;
+  position:relative;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--deep-blue) 50%, var(--navy) 100%);
+}
+.video-section::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(37,64,168,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.video-header {
+  text-align:center;
+  margin-bottom:64px;
+}
+.section-tag {
+  display:inline-flex; align-items:center; gap:14px;
+  font-family:'Cinzel', serif;
+  font-size:9px;
+  letter-spacing:0.4em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+.section-tag::before, .section-tag::after { content:''; width:30px; height:1px; background: var(--gold-grad); }
+.section-tag span { background: var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.section-h2 {
+  font-family:'Cinzel', serif;
+  font-size:53px;
+  font-weight:900;
+  color: var(--ivory);
+  line-height:1.15;
+  margin-bottom:16px;
+}
+.section-italic {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:20px;
+  color: var(--text-light);
+}
+
+.video-wrapper {
+  max-width:900px;
+  margin: 0 auto;
+  position:relative;
+}
+.video-frame-border {
+  padding:3px;
+  background: var(--gold-grad);
+  box-shadow: 0 0 60px rgba(232,200,106,0.2), 0 0 120px rgba(232,200,106,0.08);
+}
+.video-frame-border iframe {
+  display:block;
+  width:100%;
+  aspect-ratio: 16/9;
+  border:none;
+  background:#000;
+}
+.video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.video-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(160deg, #0a1020 0%, #0d1535 50%, #111b45 100%);
+  transition: background 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  gap: 16px;
+}
+.video-poster:hover { background: linear-gradient(160deg, #111b45 0%, #1a2660 100%); }
+.video-play-btn {
+  width: 80px;
+  height: 80px;
+  transition: transform 0.25s;
+  filter: drop-shadow(0 0 20px rgba(232,200,106,0.4));
+}
+.video-poster:hover .video-play-btn { transform: scale(1.1); }
+.video-poster-label {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(232,200,106,0.7);
+  margin: 0;
+}
+.video-caption {
+  text-align:center;
+  margin-top:28px;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:16px;
+  color: var(--text-light);
+  letter-spacing:0.05em;
+}
+
+/* ═══════════════════════════════════════════════
+   ABOUT / INTRO
+═══════════════════════════════════════════════ */
+.about {
+  padding: 120px 80px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+  position:relative;
+  background: var(--navy);
+}
+.about::after {
+  content:'';
+  position:absolute;
+  left:50%; top:80px; bottom:80px;
+  width:1px;
+  background: linear-gradient(to bottom, transparent, rgba(232,200,106,0.25) 30%, rgba(232,200,106,0.25) 70%, transparent);
+}
+
+.about-h2 {
+  font-family:'Cinzel', serif;
+  font-size:48px;
+  font-weight:900;
+  line-height:1.2;
+  color: var(--ivory);
+  margin-bottom:28px;
+}
+.about-h2 em {
+  font-family:'Cinzel', serif;
+  font-style:normal;
+  font-size:48px;
+  font-weight:900;
+  display:block;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  letter-spacing:0.04em;
+}
+.about-p {
+  font-size:17px;
+  font-weight:300;
+  line-height:1.8;
+  color: var(--text-light);
+  margin-bottom:20px;
+}
+.deco-divider {
+  display:flex; align-items:center; gap:16px;
+  margin:36px 0;
+}
+.deco-divider::before, .deco-divider::after { content:''; flex:1; height:1px; background: var(--gold-grad); opacity:0.4; }
+.deco-divider span { font-family:'Cinzel', serif; font-size:14px; color: var(--gold-2); opacity:0.6; }
+
+.stats-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.stat-box {
+  padding:28px 24px;
+  background: rgba(255,255,255,0.025);
+  border-left:2px solid transparent;
+  border-image: var(--gold-grad) 1;
+  transition: background 0.3s;
+}
+.stat-box:hover { background: rgba(37,64,168,0.12); }
+.stat-n {
+  font-family:'Cinzel', serif;
+  font-size:36px;
+  font-weight:900;
+  line-height:1;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:8px;
+}
+.stat-l {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:14px;
+  color: var(--text-light);
+  line-height:1.4;
+}
+
+/* ═══════════════════════════════════════════════
+   PROGRAM
+═══════════════════════════════════════════════ */
+.program {
+  padding:120px 80px;
+  background: var(--deep-blue);
+  position:relative;
+}
+.program::before {
+  content:'';
+  position:absolute; top:-300px; right:-300px;
+  width:700px; height:700px; border-radius:50%;
+  background: radial-gradient(circle, rgba(37,64,168,0.12) 0%, transparent 70%);
+}
+.prog-tabs {
+  display:flex; gap:2px; margin-bottom:48px;
+  border-bottom: 1px solid rgba(232,200,106,0.15);
+}
+.prog-tab {
+  font-family:'Cinzel', serif;
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding:16px 32px;
+  background:transparent;
+  border:none;
+  color: var(--text-light);
+  cursor:pointer;
+  transition: color 0.3s;
+  position:relative;
+}
+.prog-tab::after {
+  content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px;
+  background: var(--gold-grad); transform:scaleX(0); transition:transform 0.3s;
+}
+.prog-tab.active { color: var(--gold-2); }
+.prog-tab.active::after { transform:scaleX(1); }
+.prog-tab:hover { color: var(--gold-2); }
+
+.prog-panel { display:none; }
+.prog-panel.active { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+.prog-card {
+  background: rgba(255,255,255,0.02);
+  padding:44px 32px;
+  border-top:1px solid rgba(232,200,106,0.12);
+  transition: background 0.3s;
+  position:relative;
+}
+.prog-card:hover { background: rgba(37,64,168,0.12); }
+.prog-card::after {
+  content:''; position:absolute; bottom:0; left:32px; right:32px;
+  height:1px; background: rgba(232,200,106,0.1);
+}
+.prog-icon { font-size:28px; margin-bottom:18px; }
+.prog-card-h {
+  font-family:'Cinzel', serif;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.05em;
+  color: var(--ivory);
+  margin-bottom:12px;
+}
+.prog-card-p {
+  font-size:15px; font-weight:300; line-height:1.7; color: var(--text-light);
+}
+
+.productions-row {
+  margin-top:60px;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.production-card {
+  padding:48px 44px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(232,200,106,0.2);
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.3s, background 0.3s;
+}
+.production-card:hover { border-color: rgba(232,200,106,0.45); background: rgba(37,64,168,0.1); }
+.production-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height:2px; background: var(--gold-grad);
+}
+.prod-num {
+  font-family:'Cinzel', serif;
+  font-size:56px;
+  font-weight:900;
+  opacity:0.07;
+  position:absolute; top:16px; right:24px;
+  line-height:1;
+  color: var(--gold-2);
+}
+.prod-title {
+  font-family:'Cinzel', serif;
+  font-size:22px;
+  font-weight:900;
+  color: var(--ivory);
+  margin-bottom:12px;
+  position:relative;
+}
+.prod-subtitle {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:15px;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:20px;
+  display:block;
+}
+.prod-desc {
+  font-size:15px; font-weight:300; line-height:1.7; color: var(--text-light);
+}
+
+/* ═══════════════════════════════════════════════
+   INVESTMENT
+═══════════════════════════════════════════════ */
+.investment {
+  padding:120px 80px;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:80px; align-items:start;
+  background: var(--navy);
+}
+.inv-h2 {
+  font-family:'Cinzel', serif;
+  font-size:50px;
+  font-weight:900;
+  line-height:1.2;
+  color: var(--ivory);
+  margin-bottom:12px;
+}
+.inv-h2 span {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:62px;
+  display:block;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.inv-p {
+  font-size:17px; font-weight:300; line-height:1.8; color: var(--text-light); margin-bottom:36px;
+}
+.advantage-list { list-style:none; display:flex; flex-direction:column; gap:14px; margin-bottom:44px; }
+.advantage-list li {
+  display:flex; align-items:flex-start; gap:14px;
+  font-size:16px; font-weight:300; color: var(--text-light); line-height:1.5;
+}
+.advantage-list li::before {
+  content:'';
+  width:20px; height:1px;
+  background: var(--gold-grad);
+  flex-shrink:0;
+  margin-top:11px;
+}
+
+.monetize-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  margin-bottom:44px;
+}
+.mon-chip {
+  padding:16px 20px;
+  background: rgba(37,64,168,0.15);
+  border: 1px solid rgba(232,200,106,0.18);
+  display:flex; align-items:center; gap:12px;
+  font-size:14px; font-weight:300; color: var(--text-light);
+  transition: background 0.3s, border-color 0.3s;
+}
+.mon-chip:hover { background: rgba(37,64,168,0.3); border-color: rgba(232,200,106,0.4); }
+.mon-chip-icon { font-size:18px; }
+
+.inv-right { display:flex; flex-direction:column; gap:20px; }
+.inv-box {
+  padding:32px 36px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(232,200,106,0.18);
+  position:relative;
+  overflow:hidden;
+  transition: border-color 0.3s, background 0.3s;
+}
+.inv-box:hover { border-color: rgba(232,200,106,0.45); background: rgba(37,64,168,0.1); }
+.inv-box::before {
+  content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+  background: var(--gold-grad);
+}
+.inv-box-label {
+  font-family:'Cinzel', serif;
+  font-size:9px; letter-spacing:0.35em; text-transform:uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  margin-bottom:10px; display:block;
+}
+.inv-box-text {
+  font-size:15px; font-weight:300; line-height:1.7; color: var(--text-light);
+}
+/* Key advantage in About section — +20% text */
+.about-key-box .inv-box-text,
+.key-advantage-box .inv-box-text {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.about-key-box .inv-box-label,
+.key-advantage-box .inv-box-label {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  margin-bottom: 14px;
+}
+
+/* ═══════════════════════════════════════════════
+   AUDIENCE
+═══════════════════════════════════════════════ */
+.audience {
+  padding:100px 80px;
+  background: var(--deep-blue);
+  position:relative;
+}
+.audience::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37,64,168,0.1) 0%, transparent 70%);
+}
+.audience-inner {
+  max-width:900px; margin:0 auto; position:relative; z-index:2;
+}
+.aud-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-top:56px;
+}
+.aud-item {
+  padding:36px 24px;
+  border-top:2px solid transparent;
+  border-image: var(--gold-grad) 1;
+  background: rgba(255,255,255,0.02);
+  text-align:center;
+  transition: background 0.3s;
+}
+.aud-item:hover { background: rgba(37,64,168,0.15); }
+.aud-icon { font-size:32px; margin-bottom:14px; }
+.aud-title {
+  font-family:'Cinzel', serif;
+  font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+  color: var(--ivory); margin-bottom:8px;
+}
+.aud-text { font-size:14px; font-weight:300; color: var(--text-light); line-height:1.5; }
+
+/* ═══════════════════════════════════════════════
+   QUOTE
+═══════════════════════════════════════════════ */
+.quote-sec {
+  padding:120px 80px;
+  text-align:center;
+  position:relative;
+  background: var(--navy);
+}
+.quote-sec::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37,64,168,0.1) 0%, transparent 70%);
+}
+.qmark {
+  font-family:'Cormorant Garamond', serif;
+  font-size:130px; line-height:0.5;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  opacity:0.2; display:block; margin-bottom:24px; position:relative; z-index:1;
+}
+.qtext {
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:30px; font-weight:300; line-height:1.55;
+  color: var(--ivory); max-width:780px; margin:0 auto 40px;
+  position:relative; z-index:1;
+}
+.qattr {
+  font-family:'Cinzel', serif;
+  font-size:9px; letter-spacing:0.4em; text-transform:uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  position:relative; z-index:1;
+}
+
+/* ═══════════════════════════════════════════════
+   CONTACT / CTA
+═══════════════════════════════════════════════ */
+.contact {
+  padding:120px 80px;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  border-top:1px solid rgba(232,200,106,0.12);
+  background: var(--navy);
+}
+.contact-h2 {
+  font-family:'Cinzel', serif;
+  font-size:53px; font-weight:900; line-height:1.2;
+  color: var(--ivory); margin-bottom:20px;
+}
+.contact-p {
+  font-size:17px; font-weight:300; line-height:1.7; color: var(--text-light); margin-bottom:36px;
+}
+.contact-right { display:flex; flex-direction:column; gap:14px; }
+.contact-item {
+  display:flex; align-items:center; gap:18px;
+  padding:22px 28px;
+  border: 1px solid rgba(232,200,106,0.18);
+  background: rgba(255,255,255,0.02);
+  text-decoration:none;
+  transition: all 0.3s;
+  cursor:pointer;
+}
+.contact-item:hover { background: rgba(232,200,106,0.06); border-color: rgba(232,200,106,0.45); transform:translateX(4px); }
+.ci-icon { font-size:20px; opacity:0.7; flex-shrink:0; }
+.ci-label {
+  font-family:'Cinzel', serif; font-size:8px; letter-spacing:0.35em; text-transform:uppercase;
+  background: var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  display:block; margin-bottom:3px;
+}
+.ci-val { font-size:15px; font-weight:300; color: var(--ivory); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  padding:24px 80px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: var(--navy);
+}
+.footer-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.footer-copy { font-size:12px; font-family:'Cormorant Garamond', serif; color:rgba(212,207,198,0.35); }
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+/* hero animations removed for Safari file:// compatibility */
+@keyframes spin {
+  from { transform:translate(-50%,-50%) rotate(0deg); }
+  to { transform:translate(-50%,-50%) rotate(360deg); }
+}
+@keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+.reveal { opacity:1; }
+.reveal.on { opacity:1; }
+
+/* ═══════════════════════════════════════════════
+   HAMBURGER
+═══════════════════════════════════════════════ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 10001;
+  position: relative;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--gold-2);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ═══════════════════════════════════════════════
+   MOBILE FULL-SCREEN MENU
+═══════════════════════════════════════════════ */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  background: rgba(8,12,24,0.98);
+  z-index: 10000;
+}
+.mobile-menu.open {
+  display: flex;
+}
+.mobile-menu-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 36px;
+  width: 100%;
+  padding: 0 24px;
+}
+.mobile-menu-links a {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(16px, 4vw, 22px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  text-decoration: none;
+  padding: 14px 32px;
+  display: block;
+  transition: color 0.3s;
+  border-bottom: 1px solid rgba(232,200,106,0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 320px;
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-menu-links a:hover, .mobile-menu-links a:active { color: var(--gold-2); }
+.mobile-menu .lang-switcher { margin-bottom: 28px; }
+.mobile-menu .lang-btn { padding: 10px 16px; font-size: 11px; min-width: 48px; min-height: 48px; }
+.mobile-menu .nav-cta { font-size: 11px; padding: 14px 36px; min-height: 48px; }
+
+/* ═══════════════════════════════════════════════
+   LANG SWITCHER
+═══════════════════════════════════════════════ */
+.lang-switcher { display: flex; gap: 4px; }
+.lang-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid rgba(232,200,106,0.2);
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.25s;
+  min-height: 32px;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-btn:hover { border-color: rgba(232,200,106,0.5); color: var(--gold-2); }
+.lang-btn.active {
+  background: linear-gradient(135deg, #b8892a 0%, #e8c86a 45%, #f5e0a0 65%, #d4a840 100%);
+  color: var(--navy);
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(232,200,106,0.35), 0 0 0 1px rgba(245,224,160,0.3);
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE NAV LANG ICON
+═══════════════════════════════════════════════ */
+.nav-lang-mobile {
+  display: none;
+  position: relative;
+  z-index: 10002;
+}
+/* Desktop: nav-mobile-controls hidden, nav-right-desktop shown */
+.nav-mobile-controls { display: none; position: relative; z-index: 9995; pointer-events: auto; }
+.nav-right-desktop .nav-lang-mobile {
+  display: block;
+}
+.nav-lang-mobile-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid rgba(232,200,106,0.35);
+  color: var(--gold-2);
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-lang-mobile-btn:hover { border-color: var(--gold-2); background: rgba(232,200,106,0.07); }
+.nav-lang-arrow { font-size: 10px; opacity: 0.7; margin-left: 2px; }
+.nav-lang-dropdown {
+  position: relative;
+  z-index: 10002;
+  display: inline-block;
+}
+.nav-lang-mobile-panel {
+  display: none; /* controlled by JS toggleLangPanel() */
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #0a0e1a;
+  border: 1px solid rgba(232,200,106,0.35);
+  flex-direction: column;
+  overflow: visible;
+  min-width: 80px;
+  z-index: 10100;
+}
+.nav-lang-mobile-panel.open { display: flex; }
+.nav-lang-mobile-panel.open { display: flex; }
+.nav-lang-mobile-panel .lang-opt {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+  border-bottom: 1px solid rgba(232,200,106,0.08);
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-lang-mobile-panel .lang-opt:last-child { border-bottom: none; }
+.nav-lang-mobile-panel .lang-opt:hover,
+.nav-lang-mobile-panel .lang-opt:active { background: rgba(232,200,106,0.08); color: var(--gold-2); }
+.nav-lang-mobile-panel .lang-opt.active {
+  background: linear-gradient(135deg, #b8892a 0%, #e8c86a 45%, #f5e0a0 65%, #d4a840 100%);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════
+   INVESTMENT BUTTONS ROW
+═══════════════════════════════════════════════ */
+.inv-cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.inv-cta-row .btn-gold,
+.inv-cta-row .btn-outline {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ════════════════════════════════════════════════════
+   DESKTOP — default (> 1280px) all base styles apply
+════════════════════════════════════════════════════ */
+.hamburger { display: none; }
+.nav-lang-mobile { display: none; }
+
+/* ════════════════════════════════════════════════════
+   LARGE TABLET — 1024px – 1280px
+════════════════════════════════════════════════════ */
+@media (max-width: 1280px) {
+  nav { padding: 24px 60px; }
+  .hero-left { padding: 50px 48px 70px 60px; }
+  .hero-logo { width: 300px; }
+  .hero-show-title { font-size: 50px; }
+  .about, .investment, .contact { padding: 100px 60px; gap: 60px; }
+  .video-section { padding: 100px 60px; }
+  .program { padding: 100px 60px; }
+  .audience { padding: 90px 60px; }
+  .quote-sec { padding: 100px 60px; }
+  footer { padding: 22px 60px; }
+  .section-h2 { font-size: 38px; }
+  .inv-h2 { font-size: 36px; }
+  .inv-h2 span { font-size: 46px; }
+}
+
+/* ════════════════════════════════════════════════════
+   TABLET — 768px – 1024px
+════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  /* Nav */
+  nav { padding: 20px 32px; }
+  .nav-right-desktop { display: none !important; }
+  .nav-mobile-controls { display: flex !important; }
+  .hamburger { display: flex !important; }
+  .nav-links { display: none; }
+
+  /* Hero */
+  .hero-left { padding: 50px 40px 60px 40px; }
+  .hero-logo { width: 280px; }
+  .hero-show-title { font-size: 44px; }
+
+  /* Sections */
+  .about, .investment, .contact { padding: 80px 40px; gap: 48px; }
+  .video-section { padding: 80px 40px; }
+  .program { padding: 80px 40px; }
+  .audience { padding: 72px 40px; }
+  .quote-sec { padding: 80px 40px; }
+  footer { padding: 20px 40px; }
+
+  /* Typography */
+  .section-h2 { font-size: 41px; }
+  .about-h2 { font-size: 38px; }
+  .about-h2 em { font-size: 38px; }
+  .inv-h2 { font-size: 38px; }
+  .inv-h2 span { font-size: 48px; }
+  .contact-h2 { font-size: 41px; }
+  .qtext { font-size: 24px; }
+
+  /* Audience grid → 2x2 on tablet */
+  .aud-grid { grid-template-columns: repeat(2, 1fr); gap: 2px; }
+
+  /* Investment CTA row wrap gracefully */
+  .inv-cta-row { flex-direction: column; }
+  .inv-cta-row .btn-gold,
+  .inv-cta-row .btn-outline { min-width: unset; width: 100%; }
+}
+
+/* ════════════════════════════════════════════════════
+   LARGE MOBILE — 480px – 768px
+════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+
+  /* Nav */
+  nav { padding: 16px 20px; gap: 0; }
+  .nav-links { display: none; }
+  .nav-right-desktop { display: none !important; }
+  .nav-mobile-controls { display: flex !important; }
+  .hamburger { display: flex; }
+  /* Hero */
+  .hero { min-height: auto; }
+  .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { display: none; }
+  .hero-left {
+    padding: 44px 24px 52px 24px;
+    text-align: center;
+    align-items: center;
+  }
+  .eyebrow { justify-content: center; font-size: 8px; letter-spacing: 0.25em; }
+  .eyebrow::before { display: none; }
+  .hero-logo { width: 220px; margin: 0 auto 28px; }
+  .hero-desc { font-size: 17px; max-width: 100%; margin-bottom: 32px; }
+  .hero-btns { justify-content: center; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+  .btn-gold, .btn-outline { width: 100%; max-width: 320px; text-align: center; padding: 16px 20px; font-size: 10px; }
+
+  /* Marquee */
+  .marquee-item { font-size: 8px; padding: 0 14px; }
+
+  /* Video */
+  .video-section { padding: 60px 20px; }
+  .section-h2 { font-size: 31px; }
+  .section-italic { font-size: 16px; }
+  .video-header { margin-bottom: 36px; }
+  .video-caption { font-size: 14px; margin-top: 20px; }
+
+  /* About */
+  .about { grid-template-columns: 1fr; padding: 60px 20px; gap: 36px; }
+  .about::after { display: none; }
+  .about-h2 { font-size: 31px; }
+  .about-h2 em { font-size: 31px; }
+  .about-p { font-size: 16px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-n { font-size: 26px; }
+  .stat-l { font-size: 13px; }
+
+  /* Program */
+  .program { padding: 60px 20px; }
+  .prog-tabs { flex-wrap: wrap; gap: 0; }
+  .prog-tab { font-size: 10px; padding: 12px 14px; letter-spacing: 0.08em; flex: 1; min-width: 0; text-align: center; min-height: 48px; }
+  .prog-panel.active { grid-template-columns: 1fr; gap: 2px; }
+  .prog-card { padding: 26px 18px; }
+  .prog-card-h { font-size: 13px; }
+  .prog-card-p { font-size: 15px; }
+  .productions-row { grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+  .production-card { padding: 30px 22px; }
+  .prod-num { font-size: 40px; }
+  .prod-title { font-size: 19px; }
+  .prod-desc { font-size: 15px; }
+
+  /* Investment */
+  .investment { grid-template-columns: 1fr; padding: 60px 20px; gap: 36px; }
+  .inv-h2 { font-size: 31px; }
+  .inv-h2 span { font-size: 38px; }
+  .inv-p { font-size: 16px; }
+  .advantage-list li { font-size: 15px; }
+  .monetize-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mon-chip { padding: 12px 14px; font-size: 13px; }
+  .inv-box { padding: 22px 18px; }
+  .inv-box-text { font-size: 15px; }
+  .inv-cta-row { flex-direction: column; }
+  .inv-cta-row .btn-gold,
+  .inv-cta-row .btn-outline { width: 100%; min-width: unset; }
+
+  /* Audience */
+  .audience { padding: 60px 20px; }
+  .aud-grid { grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 32px; }
+  .aud-item { padding: 22px 12px; }
+  .aud-icon { font-size: 28px; }
+  .aud-title { font-size: 10px; }
+  .aud-text { font-size: 13px; }
+
+  /* Quote */
+  .quote-sec { padding: 60px 20px; }
+  .qmark { font-size: 80px; }
+  .qtext { font-size: 20px; line-height: 1.5; }
+
+  /* Contact */
+  .contact { grid-template-columns: 1fr; padding: 60px 20px; gap: 36px; }
+  .contact-h2 { font-size: 31px; }
+  .contact-p { font-size: 16px; }
+  .contact-item { padding: 16px 16px; gap: 14px; min-height: 64px; }
+  .ci-val { font-size: 14px; }
+
+  /* Footer */
+  footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* ════════════════════════════════════════════════════
+   MOBILE — 320px – 480px
+════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  nav {
+    padding: 14px 16px;
+  }
+  .nav-logo-text { font-size: 9px; letter-spacing: 0.12em; }
+
+  /* Hero */
+  .hero-left { padding: 36px 16px 44px 16px; }
+  .hero-logo { width: 200px; margin-bottom: 24px; }
+  .hero-desc { font-size: 16px; margin-bottom: 28px; }
+  .btn-gold, .btn-outline { font-size: 9px; padding: 15px 16px; }
+
+  /* Typography scale */
+  .section-h2 { font-size: 26px; line-height: 1.2; }
+  .section-italic { font-size: 15px; }
+  .about-h2 { font-size: 26px; }
+  .about-h2 em { font-size: 26px; }
+  .inv-h2 { font-size: 26px; }
+  .inv-h2 span { font-size: 34px; }
+  .contact-h2 { font-size: 26px; }
+  .qtext { font-size: 18px; }
+  .qmark { font-size: 64px; }
+
+  /* Sections tighter padding */
+  .video-section, .quote-sec { padding: 48px 16px; }
+  .about, .investment, .contact { padding: 48px 16px; gap: 28px; }
+  .program { padding: 48px 16px; }
+  .audience { padding: 48px 16px; }
+
+  /* Stats → single column */
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-n { font-size: 24px; }
+  .stat-l { font-size: 12px; }
+
+  /* Program tabs wrap */
+  .prog-tab { font-size: 9px; padding: 10px 8px; letter-spacing: 0.06em; }
+  .prog-card { padding: 22px 14px; }
+  .prog-card-h { font-size: 12px; }
+  .prog-card-p { font-size: 14px; }
+  .prod-title { font-size: 17px; }
+  .production-card { padding: 26px 16px; }
+
+  /* Investment */
+  .monetize-grid { grid-template-columns: 1fr; }
+  .inv-box { padding: 18px 14px; }
+  .inv-box-text { font-size: 14px; }
+  .advantage-list li { font-size: 14px; }
+
+  /* Audience → 1 col on smallest */
+  .aud-grid { grid-template-columns: 1fr 1fr; }
+  .aud-item { padding: 18px 10px; }
+  .aud-text { font-size: 12px; }
+
+  /* Contact */
+  .contact-item { padding: 14px 12px; }
+  .ci-val { font-size: 13px; }
+
+  /* Mobile menu links smaller */
+  .mobile-menu-links a { font-size: clamp(14px, 3.5vw, 18px); padding: 12px 20px; }
+
+  /* Footer */
+  footer { padding: 16px; }
+  .footer-copy { font-size: 11px; }
+}
+
+/* ════════════════════════════════════════════════════
+   SMALL MOBILE — max 360px
+════════════════════════════════════════════════════ */
+@media (max-width: 360px) {
+  nav { padding: 12px 12px; }
+  .hero-logo { width: 180px; }
+  .hero-desc { font-size: 15px; }
+  .section-h2 { font-size: 24px; }
+  .about-h2, .about-h2 em { font-size: 24px; }
+  .inv-h2 { font-size: 24px; }
+  .inv-h2 span { font-size: 28px; }
+  .contact-h2 { font-size: 24px; }
+  .qtext { font-size: 17px; }
+  .aud-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .prog-tab { font-size: 8px; padding: 9px 6px; }
+  .monetize-grid { grid-template-columns: 1fr; }
+  .btn-gold, .btn-outline { font-size: 8px; letter-spacing: 0.15em; }
+  .mobile-menu-links a { font-size: 14px; }
+}
+
+/* ════════════════════════════════════════════════════
+   TOUCH / HOVER STATES (iOS Safari fix)
+════════════════════════════════════════════════════ */
+@media (hover: none) {
+  .btn-gold:hover, .btn-outline:hover { transform: none; filter: none; box-shadow: none; }
+  .contact-item:hover { transform: none; }
+  .prog-card:hover { background: rgba(255,255,255,0.02); }
+  .stat-box:hover { background: rgba(255,255,255,0.025); }
+  .inv-box:hover { background: rgba(255,255,255,0.02); }
+  .mon-chip:hover { background: rgba(37,64,168,0.15); border-color: rgba(232,200,106,0.18); }
+}
+
+/* ════════════════════════════════════════════════════
+   SAFARI / WEBKIT FIXES
+════════════════════════════════════════════════════ */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari: use auto height instead of fill-available to prevent section hiding */
+  .hero { min-height: auto; }
+  nav { -webkit-backdrop-filter: blur(20px); }
+
+}
+
+/* Prevent horizontal overflow — html only (body overflow breaks sticky/fixed on iOS) */
+
+/* Ensure images never overflow */
+img { max-width: 100%; height: auto; display: block; }
+
+/* Iframe responsive */
+.video-frame-border iframe { width: 100%; aspect-ratio: 16/9; }
+
+/* Lazy loading attr support */
+img[loading="lazy"] { content-visibility: auto; }
+
+/* ═══════════════════════════════════════════════
+   TICKETS SECTION
+═══════════════════════════════════════════════ */
+.tickets {
+  padding: 120px 80px;
+  background: var(--deep-blue);
+  position: relative;
+  overflow: hidden;
+}
+.tickets::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(37,64,168,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.tickets-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.ticket-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(232,200,106,0.2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.ticket-card:hover {
+  border-color: rgba(232,200,106,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(232,200,106,0.08);
+}
+.ticket-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold-grad);
+}
+.ticket-poster {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, #0a1228 0%, #111b45 50%, #0d1535 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  text-align: center;
+}
+.ticket-poster::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(37,64,168,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ticket-ballet-icon {
+  font-size: 52px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(232,200,106,0.3));
+  position: relative; z-index: 1;
+}
+.ticket-show-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.15;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+  text-shadow: 0 0 40px rgba(232,200,106,0.2);
+}
+.ticket-show-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  position: relative; z-index: 1;
+  margin-bottom: 24px;
+}
+.ticket-date-badge {
+  display: inline-block;
+  padding: 7px 18px;
+  border: 1px solid rgba(232,200,106,0.4);
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  position: relative; z-index: 1;
+}
+.ticket-info {
+  padding: 24px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.ticket-city {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.ticket-venue {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+.ticket-seats {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--gold-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-top: 4px;
+}
+.ticket-btn {
+  display: block;
+  width: calc(100% - 48px);
+  margin: 0 24px 24px;
+  padding: 14px;
+  background: var(--gold-grad);
+  color: var(--navy);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.3s, transform 0.2s, box-shadow 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.ticket-btn:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(232,200,106,0.3); }
+.ticket-btn:active { transform: translateY(0); }
+.ticket-sold-out .ticket-btn {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-light);
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+.ticket-sold-out .ticket-btn:hover { filter: none; transform: none; box-shadow: none; }
+.ticket-sold-out-label {
+  position: absolute;
+  top: 20px; right: -28px;
+  background: rgba(180,50,50,0.85);
+  color: #fff;
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 40px;
+  transform: rotate(45deg);
+  z-index: 10;
+}
+
+/* Tickets responsive */
+@media (max-width: 1100px) {
+  .tickets { padding: 80px 40px; }
+  .tickets-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+@media (max-width: 768px) {
+  .tickets { padding: 60px 20px; }
+  .tickets-header { margin-bottom: 40px; }
+  .tickets-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ticket-poster { padding: 24px 16px; }
+  .ticket-ballet-icon { font-size: 40px; margin-bottom: 14px; }
+  .ticket-show-name { font-size: 20px; }
+  .ticket-info { padding: 16px 16px 20px; }
+  .ticket-city { font-size: 13px; }
+  .ticket-btn { width: calc(100% - 32px); margin: 0 16px 16px; padding: 12px; font-size: 9px; }
+}
+@media (max-width: 480px) {
+  .tickets { padding: 48px 16px; }
+  .tickets-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ticket-show-name { font-size: 17px; }
+  .ticket-ballet-icon { font-size: 34px; }
+  .ticket-date-badge { font-size: 8px; padding: 5px 12px; }
+  .ticket-city { font-size: 12px; }
+  .ticket-venue { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .tickets-grid { grid-template-columns: 1fr; }
+}
+
+/* ─ About right column alignment ─ */
+/* Align top of right column with heading in left column */
+.about-right-col {
+  /* section-tag is ~36px + about-h2 is ~1 line ~58px = ~94px offset */
+  /* We push right column down to align with heading baseline */
+  padding-top: 94px;
+}
+@media (max-width: 1100px) { .about-right-col { padding-top: 80px; } }
+@media (max-width: 768px)  { .about-right-col { padding-top: 0; } }
+
+/* ─ Key advantage text +20% ─ */
+.key-advantage-text {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-light);
+}
+@media (max-width: 768px) { .key-advantage-text { font-size: 16px; } }
+@media (max-width: 480px) { .key-advantage-text { font-size: 15px; } }
+
+/* ─ Desktop nav lang dropdown positioning fix ─ */
+#navLangDesktop .nav-lang-mobile-panel {
+  right: 0;
+  left: auto;
+}
+
+
+/* ════════════════════════════════════════════════
+   iOS SAFARI — FINAL MOBILE OPTIMIZATIONS
+════════════════════════════════════════════════ */
+
+/* Prevent text size adjustment on rotation */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Ensure all interactive elements receive taps */
+a, button, [onclick] {
+  -webkit-tap-highlight-color: rgba(232,200,106,0.15);
+  touch-action: manipulation;
+  position: relative;
+  z-index: auto;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+/* Fix input zoom on iOS (16px prevents auto-zoom) */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Safe area padding for iPhone X+ notch/home bar */
+nav {
+}
+@media (max-width: 1100px) {
+  nav {
+  }
+}
+footer {
+}
+
+
+/* Fix button text rendering on Safari */
+.btn-gold, .btn-outline, .nav-cta, .ticket-btn {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent double-tap zoom on buttons */
+.btn-gold, .btn-outline, .nav-cta, .ticket-btn,
+.carousel-btn, .nav-lang-mobile-btn, .hamburger {
+  touch-action: manipulation;
+}
+
+/* Retina font rendering — only on body, not * (too broad) */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>
+</head>
+<body>
+<script>
+// iOS Safari file:// tap fix — must run immediately
+document.addEventListener('touchstart', function(){}, {passive:true});
+</script>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <span class="nav-logo-text">Classical Ballet Multimedia</span>
+  <ul class="nav-links">
+    <li><a href="#video" data-i18n="nav_promo">Промо</a></li>
+    <li><a href="#about" data-i18n="nav_about">О проекте</a></li>
+    <li><a href="#program" data-i18n="nav_program">Программа</a></li>
+    <li><a href="#tickets" data-i18n="nav_tickets">Билеты</a></li>
+    <li><a href="#investment" data-i18n="nav_invest">Инвестиции</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Контакты</a></li>
+  </ul>
+  <!-- Desktop: lang dropdown + CTA -->
+  <div class="nav-right-desktop" style="display:flex;align-items:stretch;gap:12px;">
+    <div class="nav-lang-dropdown" id="navLangDropdown">
+      <button class="nav-lang-mobile-btn" onclick="toggleNavLang()" id="navLangBtn" aria-label="Language">
+        <span id="navLangLabel">RU</span>
+        <span class="nav-lang-arrow">▾</span>
+      </button>
+      <div class="nav-lang-mobile-panel" id="navLangPanel">
+        <button class="lang-opt active" onclick="selectNavLang('ru')">RU</button>
+        <button class="lang-opt" onclick="selectNavLang('en')">EN</button>
+        <button class="lang-opt" onclick="selectNavLang('de')">DE</button>
+        <button class="lang-opt" onclick="selectNavLang('fr')">FR</button>
+      </div>
+    </div>
+    <a href="#contact" class="nav-cta" data-i18n="nav_cta">Стать Партнёром</a>
+  </div>
+  <!-- Mobile/Tablet: hamburger only (lang is in desktop block, hidden on mobile) -->
+  <div class="nav-mobile-controls">
+    <div class="nav-lang-dropdown" id="navLangDropdownMob">
+      <button class="nav-lang-mobile-btn" onclick="toggleLangPanel()" id="navLangBtnMob" aria-label="Language">
+        <span id="navLangLabelMob">RU</span>
+        <span class="nav-lang-arrow">▾</span>
+      </button>
+      <div class="nav-lang-mobile-panel" id="navLangPanelMob">
+        <button class="lang-opt active" onclick="selectNavLang('ru')">RU</button>
+        <button class="lang-opt" onclick="selectNavLang('en')">EN</button>
+        <button class="lang-opt" onclick="selectNavLang('de')">DE</button>
+        <button class="lang-opt" onclick="selectNavLang('fr')">FR</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-menu-links">
+    <li><a href="#video" data-i18n="nav_promo" onclick="goTo(\'#video\');">Промо</a></li>
+    <li><a href="#about" data-i18n="nav_about" onclick="goTo(\'#about\');">О проекте</a></li>
+    <li><a href="#program" data-i18n="nav_program" onclick="goTo(\'#program\');">Программа</a></li>
+    <li><a href="#tickets" data-i18n="nav_tickets" onclick="goTo(\'#tickets\');">Билеты</a></li>
+    <li><a href="#investment" data-i18n="nav_invest" onclick="goTo(\'#investment\');">Инвестиции</a></li>
+    <li><a href="#contact" data-i18n="nav_contact" onclick="goTo(\'#contact\');">Контакты</a></li>
+  </ul>
+  <div class="lang-switcher" style="margin-bottom:28px;">
+    <button class="lang-btn active" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+  <a href="#contact" class="nav-cta" data-i18n="nav_cta" onclick="closeMobileMenu()">Стать Партнёром</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="eyebrow"><span data-i18n="eyebrow">Украинский культурный экспорт · 2026</span></p>
+      <img src="data:image/webp;base64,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" alt="Classical Ballet Multimedia" class="hero-logo" width="340" height="252">
+      <p class="hero-desc" data-i18n="hero_desc">
+        Революционный синтез <strong>классической хореографии</strong> и передовых
+        мультимедийных технологий — захватывающее зрелище, которое навсегда
+        переосмысляет балетное искусство.
+      </p>
+      <div class="hero-btns">
+        <a href="#video" class="btn-gold" data-i18n="btn_promo">Смотреть Промо</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-centerpiece">
+        <div class="hero-show-title">THE<br>NUTCRACKER</div>
+        <div class="hero-show-sub">multimedia</div>
+        <div class="hero-badge" data-i18n="badge">· Сезон 2026 · Международные Гастроли ·</div>
+        <div class="hero-cities">Vienna &nbsp;·&nbsp; Krakow &nbsp;·&nbsp; Berlin &nbsp;·&nbsp; Stuttgart<br>Strasbourg &nbsp;·&nbsp; Marseille &nbsp;·&nbsp; Monaco &nbsp;·&nbsp; Geneva</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Лебединое Озеро</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Щелкунчик Multimedia</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">LED-Технологии</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Украинская Балетная Школа</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Всемирно Известные Артисты</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Спецэффекты</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Международные Гастроли</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Инвестиционный Продукт</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Лебединое Озеро</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Щелкунчик Multimedia</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">LED-Технологии</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Украинская Балетная Школа</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Всемирно Известные Артисты</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Спецэффекты</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Международные Гастроли</span><span class="marquee-sep">✦</span>
+    <span class="marquee-item">Инвестиционный Продукт</span><span class="marquee-sep">✦</span>
+  </div>
+</div>
+
+<!-- ══ VIDEO ══ -->
+<section class="video-section" id="video">
+  <div class="video-header reveal">
+    <div class="section-tag"><span data-i18n="sec_promo">Промо-ролик</span></div>
+    <h2 class="section-h2" data-i18n="video_h2">Почувствуйте магию<br>нашего шоу</h2>
+    <p class="section-italic" data-i18n="video_sub">Официальный трейлер — Classical Ballet Multimedia</p>
+  </div>
+  <div class="video-wrapper reveal">
+    <div class="video-frame-border">
+      <div class="video-player" id="videoPlayer">
+        <!-- Poster / play button — click opens video -->
+        <div class="video-poster" id="videoPoster" onclick="loadVideo()">
+          <div class="video-play-btn" aria-label="Воспроизвести видео">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="38" stroke="url(#pgold)" stroke-width="2"/>
+              <polygon points="32,24 60,40 32,56" fill="url(#pgold2)"/>
+              <defs>
+                <linearGradient id="pgold" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#b8892a"/>
+                  <stop offset="50%" stop-color="#f5e0a0"/>
+                  <stop offset="100%" stop-color="#d4a840"/>
+                </linearGradient>
+                <linearGradient id="pgold2" x1="32" y1="24" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e8c86a"/>
+                  <stop offset="100%" stop-color="#b8892a"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <p class="video-poster-label">Нажмите для воспроизведения</p>
+        </div>
+        <!-- iframe loads only after click -->
+        <iframe
+          id="videoIframe"
+          style="display:none; width:100%; aspect-ratio:16/9; border:none; background:#000;"
+          allow="autoplay; fullscreen"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+    <p class="video-caption">«The Nutcracker Multimedia»</p>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-tag" style="margin-bottom:36px;"><span data-i18n="sec_about">О проекте</span></div>
+    <h2 class="about-h2" data-i18n="about_h2">Классика обретает<br><em>новую жизнь</em></h2>
+    <p class="about-p" data-i18n="about_p1">
+      <span style="font-family:'Cinzel', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — революционный формат, в котором многовековое
+      балетное наследие встречается с технологиями будущего. Проекции на гигантских LED-экранах
+      оживают вокруг танцоров, создавая живое сценическое окружение, которое меняется с каждой
+      нотой музыки Чайковского.
+    </p>
+    <p class="about-p" data-i18n="about_p2">
+      Ведущие солисты из европейских и мировых театров, выпускники прославленной украинской
+      балетной школы — исполнители высшего класса, достойные лучших сцен мира.
+    </p>
+    <div class="deco-divider"><span>✦</span></div>
+    <p class="about-p" data-i18n="about_p3">
+      Наша цель — сделать классический балет доступным для новых поколений: захватывающим,
+      современным и незабываемым. Спектакли «Лебединое озеро» и «Щелкунчик» становятся
+      воротами в мир большого искусства для сотен тысяч зрителей по всему миру.
+    </p>
+  </div>
+  <div class="reveal about-right-col">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-n">2</div>
+        <div class="stat-l" data-i18n="stat1">Знаковые постановки мирового репертуара</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">LED</div>
+        <div class="stat-l" data-i18n="stat2">Передовые мультимедиа-технологии</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">UA</div>
+        <div class="stat-l" data-i18n="stat3">Прославленная украинская балетная школа</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-n">∞</div>
+        <div class="stat-l" data-i18n="stat4">Безграничный потенциал гастролей</div>
+      </div>
+    </div>
+    <div class="key-advantage-box" style="margin-top:32px; padding:32px 28px; border:1px solid rgba(232,200,106,0.2); background:rgba(255,255,255,0.02);">
+      <span class="inv-box-label" data-i18n="about_key_label">Ключевое преимущество</span>
+      <p class="key-advantage-text" data-i18n="about_key_text">
+        Уникальный формат без конкурентов: ни один другой проект не объединяет живой
+        классический балет с мультимедийным контентом такого уровня на постоянной
+        гастрольной основе.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROGRAM ══ -->
+<section class="program" id="program">
+  <div class="reveal" style="text-align:center; margin-bottom:60px;">
+    <div class="section-tag" style="justify-content:center;"><span data-i18n="sec_program">Программа</span></div>
+    <h2 class="section-h2" data-i18n="prog_h2">Два шедевра.<br>Одна революция.</h2>
+  </div>
+
+  <div class="prog-tabs">
+    <button class="prog-tab active" onclick="switchTab(this,'tab1')" data-i18n="tab1_label">The Nutcracker</button>
+    <button class="prog-tab" onclick="switchTab(this,'tab2')" data-i18n="tab2_label">Swan Lake</button>
+    <button class="prog-tab" onclick="switchTab(this,'tab3')" data-i18n="tab3_label">Технологии</button>
+  </div>
+
+  <div class="prog-panel active" id="tab1">
+    <div class="prog-card reveal">
+      <div class="prog-icon">🎼</div>
+      <h3 class="prog-card-h" data-i18n="t1c1h">Музыка Чайковского</h3>
+      <p class="prog-card-p" data-i18n="t1c1p">Легендарная партитура «Щелкунчика» — в живом исполнении, усиленная пространственным звуком, который наполняет каждый уголок зала.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">✨</div>
+      <h3 class="prog-card-h" data-i18n="t1c2h">Мультимедиа-контент</h3>
+      <p class="prog-card-p" data-i18n="t1c2p">Уникальный авторский визуальный контент: сказочные миры оживают на LED-экранах, создавая полное погружение в историю Мари и Щелкунчика.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🌟</div>
+      <h3 class="prog-card-h" data-i18n="t1c3h">Спецэффекты</h3>
+      <p class="prog-card-p" data-i18n="t1c3p">Снегопады, волшебные превращения, батальные сцены — всё оживает благодаря синхронизированным спецэффектам и мэппингу.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🩰</div>
+      <h3 class="prog-card-h" data-i18n="t1c4h">Мировые Солисты</h3>
+      <p class="prog-card-p" data-i18n="t1c4p">Исполнители из крупнейших мировых оперных театров и ведущих европейских трупп, включая Teatro alla Scala, Vienna State Opera, Royal Opera House и другие.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🇺🇦</div>
+      <h3 class="prog-card-h" data-i18n="t1c5h">Украинская Школа</h3>
+      <p class="prog-card-p" data-i18n="t1c5p">Киевская балетная школа — одна из лучших в мире. Наши артисты несут это наследие на главные сцены планеты.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">📖</div>
+      <h3 class="prog-card-h" data-i18n="t1c6h">Сказочный Сюжет</h3>
+      <p class="prog-card-p" data-i18n="t1c6p">Любимая история детства, переосмысленная через язык современных технологий — понятная и захватывающая для любой аудитории.</p>
+    </div>
+  </div>
+
+  <div class="prog-panel" id="tab2">
+    <div class="prog-card reveal">
+      <div class="prog-icon">🦢</div>
+      <h3 class="prog-card-h" data-i18n="t2c1h">Лебединое озеро</h3>
+      <p class="prog-card-p" data-i18n="t2c1p">Самый узнаваемый балет в мире в новом прочтении: водная гладь озера, отражения лебедей — всё воссоздано мультимедиа-технологиями.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🎭</div>
+      <h3 class="prog-card-h" data-i18n="t2c2h">Эпическое Повествование</h3>
+      <p class="prog-card-p" data-i18n="t2c2p">История принца Зигфрида и Одетты обретает новое измерение: визуальные эффекты усиливают драму до предела возможного.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🌊</div>
+      <h3 class="prog-card-h" data-i18n="t2c3h">Иммерсивная Среда</h3>
+      <p class="prog-card-p" data-i18n="t2c3p">Зрители погружаются в мир заколдованного озера — панорамные проекции 270° охватывают всё пространство сцены и зала.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🎻</div>
+      <h3 class="prog-card-h" data-i18n="t2c4h">Живой Оркестр</h3>
+      <p class="prog-card-p" data-i18n="t2c4p">Полноценный симфонический оркестр исполняет великую музыку Чайковского — никакой фонограммы, только живое звучание.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">💫</div>
+      <h3 class="prog-card-h" data-i18n="t2c5h">Сцена Превращения</h3>
+      <p class="prog-card-p" data-i18n="t2c5p">Финальное превращение Одетты — кульминация шоу, объединяющая хореографию, свет, звук и проекции в единый катарсический момент.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🏆</div>
+      <h3 class="prog-card-h" data-i18n="t2c6h">Признание Критиков</h3>
+      <p class="prog-card-p" data-i18n="t2c6p">Постановки Classical Ballet Multimedia получают высшие оценки мировой прессы как новаторский вклад в развитие балетного жанра.</p>
+    </div>
+  </div>
+
+  <div class="prog-panel" id="tab3">
+    <div class="prog-card reveal">
+      <div class="prog-icon">📺</div>
+      <h3 class="prog-card-h" data-i18n="t3c1h">LED-Экраны</h3>
+      <p class="prog-card-p" data-i18n="t3c1p">Гигантские светодиодные панели с разрешением 4К создают живые декорации, которые мгновенно трансформируются между сценами.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🎬</div>
+      <h3 class="prog-card-h" data-i18n="t3c2h">Авторский Контент</h3>
+      <p class="prog-card-p" data-i18n="t3c2p">Уникальный видеоконтент создаётся специально для каждой постановки командой лучших моушн-дизайнеров и режиссёров.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🔊</div>
+      <h3 class="prog-card-h" data-i18n="t3c3h">Пространственный Звук</h3>
+      <p class="prog-card-p" data-i18n="t3c3p">Система объёмного звука 7.1+ синхронизирована с оркестром и видеоконтентом — музыка буквально окружает зрителя.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">💡</div>
+      <h3 class="prog-card-h" data-i18n="t3c4h">Световой Дизайн</h3>
+      <p class="prog-card-p" data-i18n="t3c4p">Интеллектуальная система освещения с тысячами точек управления создаёт неповторимую атмосферу для каждой сцены.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">🖥️</div>
+      <h3 class="prog-card-h" data-i18n="t3c5h">Видеомэппинг</h3>
+      <p class="prog-card-p" data-i18n="t3c5p">Технология проецирования на трёхмерные объекты сцены превращает декорации в живые существа, реагирующие на движение танцоров.</p>
+    </div>
+    <div class="prog-card reveal">
+      <div class="prog-icon">📦</div>
+      <h3 class="prog-card-h" data-i18n="t3c6h">Мобильное Производство</h3>
+      <p class="prog-card-p" data-i18n="t3c6p">Всё оборудование упаковано в компактный транспортный комплект — установка за 48 часов на любой площадке в любой стране мира.</p>
+    </div>
+  </div>
+
+  <div class="productions-row reveal" style="margin-top:60px;">
+    <div class="production-card">
+      <span class="prod-num">01</span>
+      <h3 class="prod-title">THE NUTCRACKER</h3>
+      <span class="prod-subtitle" data-i18n="prod1_sub">Multimedia Edition · П.И. Чайковский</span>
+      <p class="prod-desc" data-i18n="prod1_desc">
+        Рождественская сказка, знакомая каждому, переосмысленная через призму современных 
+        технологий. Волшебное царство сладостей оживает на сцене с невиданной прежде 
+        красотой. Рекомендуется для всей семьи — идеальное первое знакомство с балетом 
+        для юного зрителя.
+      </p>
+    </div>
+    <div class="production-card">
+      <span class="prod-num">02</span>
+      <h3 class="prod-title">SWAN LAKE</h3>
+      <span class="prod-subtitle" data-i18n="prod2_sub">Multimedia Edition · П.И. Чайковский</span>
+      <p class="prod-desc" data-i18n="prod2_desc">
+        Величайший балет всех времён в совершенно новом воплощении. Мистическое озеро 
+        лебедей, роковая любовь и триумф духа над тьмой — вечная история рассказана 
+        языком XXI века. Зрелищная постановка для искушённой аудитории, открывающая 
+        балет с неожиданной стороны.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUDIENCE ══ -->
+<section class="audience" id="audience">
+  <div class="audience-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-tag" style="justify-content:center;"><span data-i18n="sec_audience">Аудитория</span></div>
+      <h2 class="section-h2" data-i18n="aud_h2">Кто приходит<br>на наши спектакли</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-item reveal">
+        <div class="aud-icon">👨‍👩‍👧‍👦</div>
+        <div class="aud-title" data-i18n="aud1t">Семьи</div>
+        <div class="aud-text" data-i18n="aud1p">Родители, открывающие детям мир классической музыки через современный язык</div>
+      </div>
+      <div class="aud-item reveal">
+        <div class="aud-icon">🎓</div>
+        <div class="aud-title" data-i18n="aud2t">Молодёжь</div>
+        <div class="aud-text" data-i18n="aud2p">Зрители 18–35, впервые открывающие для себя красоту балетного искусства</div>
+      </div>
+      <div class="aud-item reveal">
+        <div class="aud-icon">🎭</div>
+        <div class="aud-title" data-i18n="aud3t">Ценители</div>
+        <div class="aud-text" data-i18n="aud3p">Постоянные поклонники балета, ищущие новых впечатлений от знакомых шедевров</div>
+      </div>
+      <div class="aud-item reveal">
+        <div class="aud-icon">💼</div>
+        <div class="aud-title" data-i18n="aud4t">Корпоративные</div>
+        <div class="aud-text" data-i18n="aud4p">Премиум-аудитория для корпоративных мероприятий и представительских вечеров</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKETS ══ -->
+<section class="tickets" id="tickets">
+  <div class="tickets-header reveal">
+    <div class="section-tag" style="justify-content:center;"><span data-i18n="sec_tickets">Билеты</span></div>
+    <h2 class="section-h2" data-i18n="tickets_h2">Ближайшие<br>Выступления</h2>
+    <p class="section-italic" data-i18n="tickets_sub">Выберите город и приобретите билеты на наше шоу</p>
+  </div>
+
+  <div class="tickets-grid">
+
+    <!-- Card 1 — Vienna -->
+    <div class="ticket-card reveal">
+      <div class="ticket-poster">
+        <div class="ticket-ballet-icon">🩰</div>
+        <div class="ticket-show-name">The Nutcracker</div>
+        <div class="ticket-show-tag">Multimedia Edition</div>
+        <div class="ticket-date-badge">15–16 Nov 2026</div>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-city">Vienna</div>
+        <div class="ticket-venue">Wiener Konzerthaus</div>
+        <div class="ticket-seats">Билеты доступны</div>
+      </div>
+      <a href="#contact" class="ticket-btn" data-i18n="ticket_buy">Купить билет</a>
+    </div>
+
+    <!-- Card 2 — Berlin -->
+    <div class="ticket-card reveal">
+      <div class="ticket-poster">
+        <div class="ticket-ballet-icon">🦢</div>
+        <div class="ticket-show-name">Swan Lake</div>
+        <div class="ticket-show-tag">Multimedia Edition</div>
+        <div class="ticket-date-badge">22–23 Nov 2026</div>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-city">Berlin</div>
+        <div class="ticket-venue">Berliner Philharmonie</div>
+        <div class="ticket-seats">Билеты доступны</div>
+      </div>
+      <a href="#contact" class="ticket-btn" data-i18n="ticket_buy">Купить билет</a>
+    </div>
+
+    <!-- Card 3 — Krakow -->
+    <div class="ticket-card reveal">
+      <div class="ticket-poster">
+        <div class="ticket-ballet-icon">🩰</div>
+        <div class="ticket-show-name">The Nutcracker</div>
+        <div class="ticket-show-tag">Multimedia Edition</div>
+        <div class="ticket-date-badge">5–6 Dec 2026</div>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-city">Krakow</div>
+        <div class="ticket-venue">ICE Congress Centre</div>
+        <div class="ticket-seats">Билеты доступны</div>
+      </div>
+      <a href="#contact" class="ticket-btn" data-i18n="ticket_buy">Купить билет</a>
+    </div>
+
+    <!-- Card 4 — Stuttgart -->
+    <div class="ticket-card reveal">
+      <div class="ticket-poster">
+        <div class="ticket-ballet-icon">🦢</div>
+        <div class="ticket-show-name">Swan Lake</div>
+        <div class="ticket-show-tag">Multimedia Edition</div>
+        <div class="ticket-date-badge">12–13 Dec 2026</div>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-city">Stuttgart</div>
+        <div class="ticket-venue">Liederhalle Stuttgart</div>
+        <div class="ticket-seats">Билеты доступны</div>
+      </div>
+      <a href="#contact" class="ticket-btn" data-i18n="ticket_buy">Купить билет</a>
+    </div>
+
+    <!-- Card 5 — Monaco -->
+    <div class="ticket-card reveal">
+      <div class="ticket-poster">
+        <div class="ticket-ballet-icon">🩰</div>
+        <div class="ticket-show-name">The Nutcracker</div>
+        <div class="ticket-show-tag">Multimedia Edition</div>
+        <div class="ticket-date-badge">20–21 Dec 2026</div>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-city">Monaco</div>
+        <div class="ticket-venue">Grimaldi Forum</div>
+        <div class="ticket-seats">Билеты доступны</div>
+      </div>
+      <a href="#contact" class="ticket-btn" data-i18n="ticket_buy">Купить билет</a>
+    </div>
+
+    <!-- Card 6 — Geneva -->
+    <div class="ticket-card reveal">
+      <div class="ticket-poster">
+        <div class="ticket-ballet-icon">🦢</div>
+        <div class="ticket-show-name">Swan Lake</div>
+        <div class="ticket-show-tag">Multimedia Edition</div>
+        <div class="ticket-date-badge">9–10 Jan 2027</div>
+      </div>
+      <div class="ticket-info">
+        <div class="ticket-city">Geneva</div>
+        <div class="ticket-venue">Victoria Hall</div>
+        <div class="ticket-seats">Билеты доступны</div>
+      </div>
+      <a href="#contact" class="ticket-btn" data-i18n="ticket_buy">Купить билет</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ INVESTMENT ══ -->
+<section class="investment" id="investment">
+  <div class="reveal">
+    <div class="section-tag" style="margin-bottom:32px;"><span data-i18n="sec_invest">Инвестиции</span></div>
+    <h2 class="inv-h2" data-i18n="inv_h2">Стратегическая инвестиция в<br><span>инновационное искусство</span></h2>
+    <p class="inv-p" data-i18n="inv_p">
+      <span style="font-family:'Cinzel', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — это не просто культурный продукт. Это высококоммерческий
+      актив с уникальным позиционированием, понятной моделью монетизации и огромным
+      нереализованным потенциалом на мировом рынке.
+    </p>
+    <ul class="advantage-list">
+      <li data-i18n="adv1">Уникальный формат без прямых конкурентов на глобальном рынке</li>
+      <li data-i18n="adv2">Высокообразованная платёжеспособная аудитория — минимальный маркетинговый риск</li>
+      <li data-i18n="adv3">Низкие операционные издержки при масштабировании — технология адаптируется к любой площадке</li>
+      <li data-i18n="adv4">Четыре независимых канала монетизации обеспечивают стабильность дохода</li>
+      <li data-i18n="adv5">Создание международного бренда украинского культурного экспорта</li>
+      <li data-i18n="adv6">Защищённый авторский контент — высокий барьер для копирования</li>
+    </ul>
+    <div class="monetize-grid">
+      <div class="mon-chip"><span class="mon-chip-icon">🎟️</span><span data-i18n="mon1">Продажа билетов</span></div>
+      <div class="mon-chip"><span class="mon-chip-icon">🤝</span><span data-i18n="mon2">Спонсорство</span></div>
+      <div class="mon-chip"><span class="mon-chip-icon">🎬</span><span data-i18n="mon3">Мультимедиа-контент</span></div>
+      <div class="mon-chip"><span class="mon-chip-icon">✈️</span><span data-i18n="mon4">Международные гастроли</span></div>
+      <div class="mon-chip"><span class="mon-chip-icon">📡</span><span data-i18n="mon5">Онлайн-трансляции</span></div>
+      <div class="mon-chip"><span class="mon-chip-icon">🏫</span><span data-i18n="mon6">Образовательные программы</span></div>
+    </div>
+    <div class="inv-cta-row">
+      <a href="#contact" class="btn-gold" data-i18n="inv_cta">Запросить Инвестиционный Меморандум</a>
+      <a href="#contact" class="btn-outline" data-i18n="nav_cta">Стать Партнёром</a>
+    </div>
+  </div>
+
+  <div class="inv-right reveal">
+    <div class="inv-box">
+      <span class="inv-box-label" data-i18n="box1_label">Рынок</span>
+      <p class="inv-box-text" data-i18n="box1_text">Глобальный рынок исполнительских искусств оценивается в $28 млрд. Мультимедиа-сегмент — самый быстрорастущий, с ежегодным приростом 12–18%. Мы находимся на пересечении балета, технологий и ивент-индустрии.</p>
+    </div>
+    <div class="inv-box">
+      <span class="inv-box-label" data-i18n="box2_label">Масштабирование</span>
+      <p class="inv-box-text" data-i18n="box2_text">Модульная система производства позволяет выпускать до 200+ спектаклей в год на площадках вместимостью от 500 до 15 000 зрителей в любой стране. Установка — 48 часов.</p>
+    </div>
+    <div class="inv-box">
+      <span class="inv-box-label" data-i18n="box3_label">Бренд и IP</span>
+      <p class="inv-box-text" data-i18n="box3_text">Мы строим культурный бренд, а не только гастрольный продукт. Авторский контент, торговые марки, мерчандайзинг и цифровые права — всё это формирует долгосрочную стоимость актива.</p>
+    </div>
+    <div class="inv-box">
+      <span class="inv-box-label" data-i18n="box4_label">Украинский бренд</span>
+      <p class="inv-box-text" data-i18n="box4_text">В условиях высокого интереса мировой аудитории к украинской культуре и искусству, проект несёт миссию культурной дипломатии, открывая двери для государственных и международных партнёрств.</p>
+    </div>
+    <div class="inv-box">
+      <span class="inv-box-label" data-i18n="box5_label">Выход из инвестиции</span>
+      <p class="inv-box-text" data-i18n="box5_text">Несколько сценариев: операционная прибыль от гастрольного тура, продажа доли стратегическому партнёру, выход на рынок через IPO культурного холдинга, продажа лицензий франчайзи.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUOTE ══ -->
+<section class="quote-sec">
+  <span class="qmark reveal">"</span>
+  <blockquote class="qtext reveal" data-i18n="quote_text">
+    Это не просто культурный продукт — это стратегическая инвестиция в инновационное
+    искусство с высоким коммерческим потенциалом. Classical Ballet Multimedia революционизирует
+    опыт классического балета, делая его живым и актуальным для каждого зрителя.
+  </blockquote>
+  <p class="qattr reveal" data-i18n="quote_attr">Classical Ballet Multimedia · Ukraine</p>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="section-tag" style="margin-bottom:28px;"><span data-i18n="sec_contact">Контакты</span></div>
+    <h2 class="contact-h2" data-i18n="contact_h2">Станьте частью<br>революции в искусстве</h2>
+    <p class="contact-p" data-i18n="contact_p">
+      Мы ищем стратегических партнёров и инвесторов, разделяющих нашу миссию — сделать
+      классический балет языком будущего. Свяжитесь с нами для обсуждения
+      возможностей сотрудничества.
+    </p>
+    <a href="mailto:Kostiantyn.moroz@gmail.com" class="btn-gold" data-i18n="contact_btn">Написать нам</a>
+  </div>
+  <div class="contact-right reveal">
+    <a href="mailto:Kostiantyn.moroz@gmail.com" class="contact-item">
+      <span class="ci-icon">✉</span>
+      <div><span class="ci-label">Email</span><span class="ci-val">Kostiantyn.moroz@gmail.com</span></div>
+    </a>
+    <div class="contact-item">
+      <span class="ci-icon">📞</span>
+      <div><span class="ci-label" data-i18n="ci_phone">Телефон</span><span class="ci-val">+38 093 033 28 11 · +49 170 127 07 43</span></div>
+    </div>
+    <div class="contact-item">
+      <span class="ci-icon">🌍</span>
+      <div><span class="ci-label" data-i18n="ci_geo">География</span><span class="ci-val" data-i18n="ci_geo_val">Украина · Европа · Мировые гастроли</span></div>
+    </div>
+    <div class="contact-item">
+      <span class="ci-icon">📋</span>
+      <div><span class="ci-label" data-i18n="ci_docs">Документы</span><span class="ci-val" data-i18n="ci_docs_val">Инвестиционный меморандум — по запросу</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <span class="footer-brand">Classical Ballet Multimedia</span>
+  <span class="footer-copy" data-i18n="footer_copy">© 2025 · Все права защищены · Ukrainian Ballet Excellence</span>
+</footer>
+
+<script>
+
+
+// ═══ FULL TRANSLATIONS ═══
+var i18n = {
+  ru: {
+    // Nav
+    eyebrow: 'Украинский культурный экспорт · 2026',
+    badge: '· Сезон 2026 · Международные Гастроли ·',
+    hero_desc: 'Революционный синтез <strong>классической хореографии</strong> и передовых мультимедийных технологий — захватывающее зрелище, которое навсегда переосмысляет балетное искусство.',
+    btn_promo: 'Смотреть Промо',
+    btn_invest: 'Инвестировать',
+    nav_promo: 'Промо', nav_about: 'О проекте', nav_program: 'Программа', nav_tickets: 'Билеты', nav_invest: 'Инвестиции', nav_contact: 'Контакты', nav_cta: 'Стать Партнёром',
+    sec_tickets: 'Билеты',
+    tickets_h2: 'Ближайшие<br>Выступления',
+    tickets_sub: 'Выберите город и приобретите билеты на наше шоу',
+    ticket_buy: 'Купить билет',
+    // Sections
+    sec_promo: 'Промо-ролик', sec_about: 'О проекте', sec_program: 'Программа', sec_invest: 'Инвестиции', sec_audience: 'Аудитория', sec_contact: 'Контакты',
+    video_h2: 'Почувствуйте магию<br>нашего шоу',
+    video_sub: 'Официальный трейлер — Classical Ballet Multimedia',
+    // About
+    about_h2: 'Классика обретает<br><em>новую жизнь</em>',
+    about_p1: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — революционный формат, в котором многовековое балетное наследие встречается с технологиями будущего. Проекции на гигантских LED-экранах оживают вокруг танцоров, создавая живое сценическое окружение, которое меняется с каждой нотой музыки Чайковского.',
+    about_p2: 'Ведущие солисты из европейских и мировых театров, выпускники прославленной украинской балетной школы — исполнители высшего класса, достойные лучших сцен мира.',
+    about_p3: 'Наша цель — сделать классический балет доступным для новых поколений: захватывающим, современным и незабываемым. Спектакли «Лебединое озеро» и «Щелкунчик» становятся воротами в мир большого искусства для сотен тысяч зрителей по всему миру.',
+    stat1: 'Знаковые постановки мирового репертуара', stat2: 'Передовые мультимедиа-технологии', stat3: 'Прославленная украинская балетная школа', stat4: 'Безграничный потенциал гастролей',
+    about_key_label: 'Ключевое преимущество',
+    about_key_text: 'Уникальный формат без конкурентов: ни один другой проект не объединяет живой классический балет с мультимедийным контентом такого уровня на постоянной гастрольной основе.',
+    // Program
+    prog_h2: 'Два шедевра.<br>Одна революция.',
+    tab1_label: 'The Nutcracker', tab2_label: 'Swan Lake', tab3_label: 'Технологии',
+    t1c1h:'Музыка Чайковского', t1c1p:'Легендарная партитура «Щелкунчика» — в живом исполнении, усиленная пространственным звуком, который наполняет каждый уголок зала.',
+    t1c2h:'Мультимедиа-контент', t1c2p:'Уникальный авторский визуальный контент: сказочные миры оживают на LED-экранах, создавая полное погружение в историю Мари и Щелкунчика.',
+    t1c3h:'Спецэффекты', t1c3p:'Снегопады, волшебные превращения, батальные сцены — всё оживает благодаря синхронизированным спецэффектам и мэппингу.',
+    t1c4h:'Мировые Солисты', t1c4p:'Исполнители из крупнейших мировых оперных театров и ведущих европейских трупп, включая Teatro alla Scala, Vienna State Opera, Royal Opera House и другие.',
+    t1c5h:'Украинская Школа', t1c5p:'Киевская балетная школа — одна из лучших в мире. Наши артисты несут это наследие на главные сцены планеты.',
+    t1c6h:'Сказочный Сюжет', t1c6p:'Любимая история детства, переосмысленная через язык современных технологий — понятная и захватывающая для любой аудитории.',
+    t2c1h:'Лебединое озеро', t2c1p:'Самый узнаваемый балет в мире в новом прочтении: водная гладь озера, отражения лебедей — всё воссоздано мультимедиа-технологиями.',
+    t2c2h:'Эпическое Повествование', t2c2p:'История принца Зигфрида и Одетты обретает новое измерение: визуальные эффекты усиливают драму до предела возможного.',
+    t2c3h:'Иммерсивная Среда', t2c3p:'Зрители погружаются в мир заколдованного озера — панорамные проекции 270° охватывают всё пространство сцены и зала.',
+    t2c4h:'Живой Оркестр', t2c4p:'Полноценный симфонический оркестр исполняет великую музыку Чайковского — никакой фонограммы, только живое звучание.',
+    t2c5h:'Сцена Превращения', t2c5p:'Финальное превращение Одетты — кульминация шоу, объединяющая хореографию, свет, звук и проекции в единый катарсический момент.',
+    t2c6h:'Признание Критиков', t2c6p:'Постановки Classical Ballet Multimedia получают высшие оценки мировой прессы как новаторский вклад в развитие балетного жанра.',
+    t3c1h:'LED-Экраны', t3c1p:'Гигантские светодиодные панели с разрешением 4К создают живые декорации, которые мгновенно трансформируются между сценами.',
+    t3c2h:'Авторский Контент', t3c2p:'Уникальный видеоконтент создаётся специально для каждой постановки командой лучших моушн-дизайнеров и режиссёров.',
+    t3c3h:'Пространственный Звук', t3c3p:'Система объёмного звука 7.1+ синхронизирована с оркестром и видеоконтентом — музыка буквально окружает зрителя.',
+    t3c4h:'Световой Дизайн', t3c4p:'Интеллектуальная система освещения с тысячами точек управления создаёт неповторимую атмосферу для каждой сцены.',
+    t3c5h:'Видеомэппинг', t3c5p:'Технология проецирования на трёхмерные объекты сцены превращает декорации в живые существа, реагирующие на движение танцоров.',
+    t3c6h:'Мобильное Производство', t3c6p:'Всё оборудование упаковано в компактный транспортный комплект — установка за 48 часов на любой площадке в любой стране мира.',
+    prod1_sub:'Multimedia Edition · П.И. Чайковский', prod1_desc:'Рождественская сказка, знакомая каждому, переосмысленная через призму современных технологий. Волшебное царство сладостей оживает на сцене с невиданной прежде красотой. Рекомендуется для всей семьи — идеальное первое знакомство с балетом для юного зрителя.',
+    prod2_sub:'Multimedia Edition · П.И. Чайковский', prod2_desc:'Величайший балет всех времён в совершенно новом воплощении. Мистическое озеро лебедей, роковая любовь и триумф духа над тьмой — вечная история рассказана языком XXI века. Зрелищная постановка для искушённой аудитории, открывающая балет с неожиданной стороны.',
+    // Audience
+    aud_h2: 'Кто приходит<br>на наши спектакли',
+    aud1t:'Семьи', aud1p:'Родители, открывающие детям мир классической музыки через современный язык',
+    aud2t:'Молодёжь', aud2p:'Зрители 18–35, впервые открывающие для себя красоту балетного искусства',
+    aud3t:'Ценители', aud3p:'Постоянные поклонники балета, ищущие новых впечатлений от знакомых шедевров',
+    aud4t:'Корпоративные', aud4p:'Премиум-аудитория для корпоративных мероприятий и представительских вечеров',
+    // Investment
+    inv_h2: 'Стратегическая инвестиция в<br><span>инновационное искусство</span>',
+    inv_p: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — это не просто культурный продукт. Это высококоммерческий актив с уникальным позиционированием, понятной моделью монетизации и огромным нереализованным потенциалом на мировом рынке.',
+    adv1:'Уникальный формат без прямых конкурентов на глобальном рынке',
+    adv2:'Высокообразованная платёжеспособная аудитория — минимальный маркетинговый риск',
+    adv3:'Низкие операционные издержки при масштабировании — технология адаптируется к любой площадке',
+    adv4:'Четыре независимых канала монетизации обеспечивают стабильность дохода',
+    adv5:'Создание международного бренда украинского культурного экспорта',
+    adv6:'Защищённый авторский контент — высокий барьер для копирования',
+    mon1:'Продажа билетов', mon2:'Спонсорство', mon3:'Мультимедиа-контент', mon4:'Международные гастроли', mon5:'Онлайн-трансляции', mon6:'Образовательные программы',
+    inv_cta:'Запросить Инвестиционный Меморандум',
+    box1_label:'Рынок', box1_text:'Глобальный рынок исполнительских искусств оценивается в $28 млрд. Мультимедиа-сегмент — самый быстрорастущий, с ежегодным приростом 12–18%. Мы находимся на пересечении балета, технологий и ивент-индустрии.',
+    box2_label:'Масштабирование', box2_text:'Модульная система производства позволяет выпускать до 200+ спектаклей в год на площадках вместимостью от 500 до 15 000 зрителей в любой стране. Установка — 48 часов.',
+    box3_label:'Бренд и IP', box3_text:'Мы строим культурный бренд, а не только гастрольный продукт. Авторский контент, торговые марки, мерчандайзинг и цифровые права — всё это формирует долгосрочную стоимость актива.',
+    box4_label:'Украинский бренд', box4_text:'В условиях высокого интереса мировой аудитории к украинской культуре и искусству, проект несёт миссию культурной дипломатии, открывая двери для государственных и международных партнёрств.',
+    box5_label:'Выход из инвестиции', box5_text:'Несколько сценариев: операционная прибыль от гастрольного тура, продажа доли стратегическому партнёру, выход на рынок через IPO культурного холдинга, продажа лицензий франчайзи.',
+    // Quote
+    quote_text:'Это не просто культурный продукт — это стратегическая инвестиция в инновационное искусство с высоким коммерческим потенциалом. Classical Ballet Multimedia революционизирует опыт классического балета, делая его живым и актуальным для каждого зрителя.',
+    quote_attr:'Classical Ballet Multimedia · Ukraine',
+    // Contact
+    contact_h2: 'Станьте частью<br>революции в искусстве',
+    contact_p:'Мы ищем стратегических партнёров и инвесторов, разделяющих нашу миссию — сделать классический балет языком будущего. Свяжитесь с нами для обсуждения возможностей сотрудничества.',
+    contact_btn:'Написать нам',
+    ci_phone:'Телефон', ci_geo:'География', ci_geo_val:'Украина · Европа · Мировые гастроли', ci_docs:'Документы', ci_docs_val:'Инвестиционный меморандум — по запросу',
+    footer_copy:'© 2025 · Все права защищены · Ukrainian Ballet Excellence',
+  },
+
+  en: {
+    eyebrow: 'Ukrainian Cultural Export · 2026',
+    badge: '· Season 2026 · International Tour ·',
+    hero_desc: 'A revolutionary fusion of <strong>classical choreography</strong> and cutting-edge multimedia technology — a breathtaking spectacle that reimagines ballet as never before.',
+    btn_promo: 'Watch Promo', btn_invest: 'Invest Now',
+    nav_promo: 'Promo', nav_about: 'About', nav_program: 'Programme', nav_tickets: 'Tickets', nav_invest: 'Investment', nav_contact: 'Contacts', nav_cta: 'Become a Partner',
+    sec_tickets: 'Tickets',
+    tickets_h2: 'Upcoming<br>Performances',
+    tickets_sub: 'Choose your city and buy tickets to our show',
+    ticket_buy: 'Buy Ticket',
+    sec_promo: 'Promo Video', sec_about: 'About the Project', sec_program: 'Programme', sec_invest: 'Investment', sec_audience: 'Audience', sec_contact: 'Contact Us',
+    video_h2: 'Experience the Magic<br>of our Show',
+    video_sub: 'Official Trailer — Classical Ballet Multimedia',
+    about_h2: 'Classics Finds<br><em>New Life</em>',
+    about_p1: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — a revolutionary format where centuries-old ballet heritage meets the technologies of the future. Projections on giant LED screens come alive around the dancers, creating a living stage environment that transforms with every note of Tchaikovsky\'s music.',
+    about_p2: 'Leading soloists from European and world theatres, graduates of the renowned Ukrainian ballet school — top-class performers worthy of the world\'s greatest stages.',
+    about_p3: 'Our mission is to make classical ballet accessible to new generations: thrilling, contemporary and unforgettable. Swan Lake and The Nutcracker become gateways to the world of great art for hundreds of thousands of viewers worldwide.',
+    stat1:'Iconic world-repertoire productions', stat2:'Cutting-edge multimedia technologies', stat3:'World-renowned Ukrainian ballet school', stat4:'Unlimited touring potential',
+    about_key_label:'Key Advantage',
+    about_key_text:'A unique format with no competitors: no other project combines live classical ballet with multimedia content of this level on a permanent touring basis.',
+    prog_h2: 'Two Masterpieces.<br>One Revolution.',
+    tab1_label:'The Nutcracker', tab2_label:'Swan Lake', tab3_label:'Technologies',
+    t1c1h:'Tchaikovsky\'s Music', t1c1p:'The legendary Nutcracker score — performed live, enhanced by spatial sound that fills every corner of the hall.',
+    t1c2h:'Multimedia Content', t1c2p:'Unique original visual content: fairy-tale worlds come alive on LED screens, creating total immersion in the story of Marie and the Nutcracker.',
+    t1c3h:'Special Effects', t1c3p:'Snowstorms, magical transformations, battle scenes — all brought to life through synchronised special effects and mapping.',
+    t1c4h:'World Soloists', t1c4p:'Top-tier artists from the National Opera of Ukraine, the Bolshoi Theatre and leading European companies.',
+    t1c5h:'Ukrainian School', t1c5p:'The Kyiv ballet school is one of the finest in the world. Our artists carry this legacy to the greatest stages on the planet.',
+    t1c6h:'Fairy-Tale Story', t1c6p:'A beloved childhood story reimagined through the language of modern technology — compelling and captivating for any audience.',
+    t2c1h:'Swan Lake', t2c1p:'The world\'s most recognisable ballet in a new reading: the shimmering lake, the reflections of swans — all recreated through multimedia technology.',
+    t2c2h:'Epic Storytelling', t2c2p:'The story of Prince Siegfried and Odette gains a new dimension: visual effects amplify the drama to the limit of possibility.',
+    t2c3h:'Immersive Environment', t2c3p:'Audiences are immersed in the enchanted lake — 270° panoramic projections encompass the entire stage and auditorium.',
+    t2c4h:'Live Orchestra', t2c4p:'A full symphony orchestra performs Tchaikovsky\'s great music — no backing track, only live sound.',
+    t2c5h:'The Transformation Scene', t2c5p:'Odette\'s final transformation — the show\'s climax, uniting choreography, light, sound and projections in one cathartic moment.',
+    t2c6h:'Critical Acclaim', t2c6p:'Classical Ballet Multimedia productions receive top ratings from the world press as a pioneering contribution to the development of ballet.',
+    t3c1h:'LED Screens', t3c1p:'Giant 4K LED panels create living scenery that transforms instantly between scenes.',
+    t3c2h:'Original Content', t3c2p:'Unique video content is created specifically for each production by a team of the finest motion designers and directors.',
+    t3c3h:'Spatial Sound', t3c3p:'A 7.1+ surround sound system is synchronised with the orchestra and video content — the music literally surrounds the audience.',
+    t3c4h:'Lighting Design', t3c4p:'An intelligent lighting system with thousands of control points creates an unparalleled atmosphere for every scene.',
+    t3c5h:'Video Mapping', t3c5p:'Projection technology onto three-dimensional stage objects transforms scenery into living beings that respond to the dancers\' movement.',
+    t3c6h:'Mobile Production', t3c6p:'All equipment is packed into a compact transport kit — setup in 48 hours at any venue in any country.',
+    prod1_sub:'Multimedia Edition · P.I. Tchaikovsky', prod1_desc:'A Christmas fairy tale familiar to everyone, reimagined through the lens of modern technology. The magical Kingdom of Sweets comes alive on stage with breathtaking beauty. Recommended for the whole family — the perfect first introduction to ballet for young audiences.',
+    prod2_sub:'Multimedia Edition · P.I. Tchaikovsky', prod2_desc:'The greatest ballet of all time in an entirely new incarnation. The mystical lake of swans, fatal love and the triumph of spirit over darkness — an eternal story told in the language of the 21st century. A spectacular production for a sophisticated audience, revealing ballet from an unexpected angle.',
+    aud_h2: 'Who Comes to<br>our Performances',
+    aud1t:'Families', aud1p:'Parents introducing children to the world of classical music through a contemporary language',
+    aud2t:'Young Adults', aud2p:'Audiences aged 18–35 discovering the beauty of ballet for the first time',
+    aud3t:'Connoisseurs', aud3p:'Dedicated ballet fans seeking fresh experiences from familiar masterpieces',
+    aud4t:'Corporate', aud4p:'Premium audiences for corporate events and representational evenings',
+    inv_h2: 'A Strategic Investment in<br><span>Innovative Art</span>',
+    inv_p: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — this is not just a cultural product. It is a highly commercial asset with unique positioning, a clear monetisation model and enormous untapped potential in the global market.',
+    adv1:'A unique format with no direct competitors in the global market',
+    adv2:'Highly educated, affluent audience — minimal marketing risk',
+    adv3:'Low operational costs when scaling — the technology adapts to any venue',
+    adv4:'Four independent monetisation channels ensure income stability',
+    adv5:'Building an international brand for Ukrainian cultural export',
+    adv6:'Protected proprietary content — high barrier to replication',
+    mon1:'Ticket Sales', mon2:'Sponsorship', mon3:'Multimedia Content', mon4:'International Touring', mon5:'Online Streaming', mon6:'Educational Programmes',
+    inv_cta:'Request Investment Memorandum',
+    box1_label:'Market', box1_text:'The global performing arts market is valued at $28 billion. The multimedia segment is the fastest-growing, with annual growth of 12–18%. We sit at the intersection of ballet, technology and the events industry.',
+    box2_label:'Scaling', box2_text:'The modular production system allows up to 200+ performances per year at venues with capacity from 500 to 15,000 in any country. Setup — 48 hours.',
+    box3_label:'Brand & IP', box3_text:'We are building a cultural brand, not just a touring product. Proprietary content, trademarks, merchandising and digital rights all form long-term asset value.',
+    box4_label:'Ukrainian Brand', box4_text:'With global audiences showing strong interest in Ukrainian culture and art, the project carries a cultural diplomacy mission, opening doors for government and international partnerships.',
+    box5_label:'Exit Strategy', box5_text:'Several scenarios: operating profit from the touring cycle, sale of a stake to a strategic partner, market entry via IPO of a cultural holding, sale of franchise licences.',
+    quote_text:'This is not just a cultural product — it is a strategic investment in innovative art with high commercial potential. Classical Ballet Multimedia revolutionises the classical ballet experience, making it vivid and relevant for every audience.',
+    quote_attr:'Classical Ballet Multimedia · Ukraine',
+    contact_h2: 'Become Part of<br>the Art Revolution',
+    contact_p:'We are looking for strategic partners and investors who share our mission — to make classical ballet the language of the future. Contact us to discuss partnership opportunities.',
+    contact_btn:'Write to Us',
+    ci_phone:'Phone', ci_geo:'Geography', ci_geo_val:'Ukraine · Europe · World Tours', ci_docs:'Documents', ci_docs_val:'Investment Memorandum — on request',
+    footer_copy:'© 2025 · All rights reserved · Ukrainian Ballet Excellence',
+  },
+
+  de: {
+    eyebrow: 'Ukrainischer Kulturexport · 2026',
+    badge: '· Saison 2026 · Internationale Tournee ·',
+    hero_desc: 'Eine revolutionäre Verbindung von <strong>klassischer Choreografie</strong> und modernster Multimedia-Technologie — ein atemberaubendes Spektakel, das Ballett neu definiert.',
+    btn_promo: 'Promo ansehen', btn_invest: 'Investieren',
+    nav_promo: 'Promo', nav_about: 'Über das Projekt', nav_program: 'Programm', nav_tickets: 'Tickets', nav_invest: 'Investition', nav_contact: 'Kontakt', nav_cta: 'Partner werden',
+    sec_tickets: 'Tickets',
+    tickets_h2: 'Kommende<br>Vorstellungen',
+    tickets_sub: 'Wählen Sie Ihre Stadt und kaufen Sie Tickets für unsere Show',
+    ticket_buy: 'Ticket kaufen',
+    sec_promo: 'Promo-Video', sec_about: 'Über das Projekt', sec_program: 'Programm', sec_invest: 'Investition', sec_audience: 'Zielgruppe', sec_contact: 'Kontakt',
+    video_h2: 'Erleben Sie die Magie<br>unserer Show',
+    video_sub: 'Offizieller Trailer — Classical Ballet Multimedia',
+    about_h2: 'Klassik erlangt<br><em>neues Leben</em>',
+    about_p1: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — ein revolutionäres Format, in dem jahrhundertealtes Ballett-Erbe auf die Technologien der Zukunft trifft. Projektionen auf riesigen LED-Leinwänden erwachen um die Tänzer herum zum Leben und schaffen eine lebendige Bühnenumgebung, die sich mit jeder Note von Tschaikowskys Musik verwandelt.',
+    about_p2: 'Führende Solisten aus europäischen und Welttheatern, Absolventen der renommierten ukrainischen Ballettschule — Spitzenkünstler, die den besten Bühnen der Welt würdig sind.',
+    about_p3: 'Unser Ziel ist es, klassisches Ballett für neue Generationen zugänglich zu machen: aufregend, zeitgemäß und unvergesslich. Schwanensee und Der Nussknacker werden zu Toren in die Welt der großen Kunst für Hunderttausende von Zuschauern weltweit.',
+    stat1:'Ikonische Weltrepertoire-Produktionen', stat2:'Modernste Multimedia-Technologien', stat3:'Weltberühmte ukrainische Ballettschule', stat4:'Unbegrenztes Tourneepotenzial',
+    about_key_label:'Schlüsselvorteil',
+    about_key_text:'Ein einzigartiges Format ohne Konkurrenten: Kein anderes Projekt verbindet lebendiges klassisches Ballett mit Multimedia-Inhalten dieser Qualität auf dauerhafter Tourneebasis.',
+    prog_h2: 'Zwei Meisterwerke.<br>Eine Revolution.',
+    tab1_label:'Der Nussknacker', tab2_label:'Schwanensee', tab3_label:'Technologien',
+    t1c1h:'Tschaikowskys Musik', t1c1p:'Die legendäre Nussknacker-Partitur — live aufgeführt, verstärkt durch Raumklang, der jeden Winkel des Saals erfüllt.',
+    t1c2h:'Multimedia-Inhalt', t1c2p:'Einzigartiger Original-Visualinhalt: Märchenwelten erwachen auf LED-Leinwänden zum Leben und schaffen vollständige Immersion in die Geschichte von Marie und dem Nussknacker.',
+    t1c3h:'Spezialeffekte', t1c3p:'Schneestürme, magische Verwandlungen, Kampfszenen — alles erwacht dank synchronisierter Spezialeffekte und Mapping zum Leben.',
+    t1c4h:'Weltsolisten', t1c4p:'Erstklassige Künstler der Nationaloper der Ukraine, des Bolschoi-Theaters und führender europäischer Ensembles.',
+    t1c5h:'Ukrainische Schule', t1c5p:'Die Kiewer Ballettschule ist eine der besten der Welt. Unsere Künstler tragen dieses Erbe auf die größten Bühnen des Planeten.',
+    t1c6h:'Märchenhandlung', t1c6p:'Eine geliebte Kindheitsgeschichte, neu interpretiert durch die Sprache moderner Technologie — verständlich und fesselnd für jedes Publikum.',
+    t2c1h:'Schwanensee', t2c1p:'Das bekannteste Ballett der Welt in neuer Lesart: die schimmernde Seeoberfläche, die Spiegelungen der Schwäne — alles durch Multimedia-Technologie nachgeschaffen.',
+    t2c2h:'Episches Erzählen', t2c2p:'Die Geschichte von Prinz Siegfried und Odette gewinnt eine neue Dimension: Visuelle Effekte verstärken das Drama bis an die Grenzen des Möglichen.',
+    t2c3h:'Immersive Umgebung', t2c3p:'Das Publikum taucht in die Welt des verzauberten Sees ein — 270°-Panoramaprojektionen umhüllen den gesamten Bühnen- und Saalraum.',
+    t2c4h:'Lebendiges Orchester', t2c4p:'Ein vollständiges Sinfonieorchester führt Tschaikowskys große Musik auf — keine Playback, nur lebendiger Klang.',
+    t2c5h:'Die Verwandlungsszene', t2c5p:'Odettes finale Verwandlung — der Höhepunkt der Show, der Choreografie, Licht, Klang und Projektionen in einem kathartischen Moment vereint.',
+    t2c6h:'Kritikerlob', t2c6p:'Classical Ballet Multimedia Produktionen erhalten Höchstwertungen der Weltpresse als wegweisender Beitrag zur Entwicklung des Balletts.',
+    t3c1h:'LED-Leinwände', t3c1p:'Riesige 4K-LED-Panels schaffen lebendige Dekorationen, die sich zwischen den Szenen sofort verwandeln.',
+    t3c2h:'Original-Content', t3c2p:'Einzigartiger Videoinhalt wird speziell für jede Produktion von einem Team der besten Motion-Designer und Regisseure erstellt.',
+    t3c3h:'Raumklang', t3c3p:'Ein 7.1+ Surround-Sound-System ist mit dem Orchester und dem Videoinhalt synchronisiert — die Musik umgibt das Publikum buchstäblich.',
+    t3c4h:'Lichtdesign', t3c4p:'Ein intelligentes Beleuchtungssystem mit Tausenden von Steuerpunkten schafft eine unvergleichliche Atmosphäre für jede Szene.',
+    t3c5h:'Video-Mapping', t3c5p:'Projektionstechnologie auf dreidimensionale Bühneobjekte verwandelt Dekorationen in lebendige Wesen, die auf die Bewegungen der Tänzer reagieren.',
+    t3c6h:'Mobile Produktion', t3c6p:'Alle Ausrüstung ist in einem kompakten Transportpaket verpackt — Aufbau in 48 Stunden an jedem Veranstaltungsort in jedem Land.',
+    prod1_sub:'Multimedia Edition · P.I. Tschaikowski', prod1_desc:'Ein jedem bekanntes Weihnachtsmärchen, neu interpretiert durch die Linse moderner Technologie. Das magische Zuckerplummenland erwacht auf der Bühne mit atemberaubender Schönheit. Empfohlen für die ganze Familie — die ideale erste Begegnung mit dem Ballett für junges Publikum.',
+    prod2_sub:'Multimedia Edition · P.I. Tschaikowski', prod2_desc:'Das größte Ballett aller Zeiten in einer völlig neuen Verkörperung. Der mystische Schwanensee, fatale Liebe und der Triumph des Geistes über die Dunkelheit — eine ewige Geschichte, erzählt in der Sprache des 21. Jahrhunderts. Eine spektakuläre Produktion für ein anspruchsvolles Publikum, das Ballett von einer unerwarteten Seite zeigt.',
+    aud_h2: 'Wer besucht<br>unsere Vorstellungen',
+    aud1t:'Familien', aud1p:'Eltern, die ihren Kindern die Welt der klassischen Musik durch eine zeitgemäße Sprache eröffnen',
+    aud2t:'Junge Erwachsene', aud2p:'Zuschauer von 18–35, die die Schönheit des Balletts zum ersten Mal entdecken',
+    aud3t:'Kenner', aud3p:'Treue Ballettfans, die neue Eindrücke von bekannten Meisterwerken suchen',
+    aud4t:'Unternehmenskunden', aud4p:'Premium-Publikum für Unternehmensveranstaltungen und Repräsentationsabende',
+    inv_h2: 'Strategische Investition in<br><span>Innovative Kunst</span>',
+    inv_p: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — das ist nicht nur ein Kulturprodukt. Es ist ein hochkommerzielles Asset mit einzigartiger Positionierung, einem klaren Monetarisierungsmodell und enormem ungenutztem Potenzial auf dem Weltmarkt.',
+    adv1:'Einzigartiges Format ohne direkte Konkurrenten auf dem globalen Markt',
+    adv2:'Hochgebildetes, wohlhabendes Publikum — minimales Marketingrisiko',
+    adv3:'Niedrige Betriebskosten bei der Skalierung — die Technologie passt sich jedem Veranstaltungsort an',
+    adv4:'Vier unabhängige Monetarisierungskanäle sorgen für Einkommensstabilität',
+    adv5:'Aufbau einer internationalen Marke für ukrainischen Kulturexport',
+    adv6:'Geschützter Originalinhalt — hohe Barriere für Nachahmung',
+    mon1:'Ticketverkauf', mon2:'Sponsoring', mon3:'Multimedia-Content', mon4:'Internationale Tourneen', mon5:'Online-Streaming', mon6:'Bildungsprogramme',
+    inv_cta:'Investitionsmemorandum anfragen',
+    box1_label:'Markt', box1_text:'Der globale Markt für darstellende Künste wird auf 28 Mrd. USD geschätzt. Das Multimedia-Segment ist das am schnellsten wachsende, mit einem jährlichen Wachstum von 12–18 %. Wir stehen an der Schnittstelle von Ballett, Technologie und der Veranstaltungsbranche.',
+    box2_label:'Skalierung', box2_text:'Das modulare Produktionssystem ermöglicht bis zu 200+ Vorstellungen pro Jahr an Veranstaltungsorten mit einer Kapazität von 500 bis 15.000 Plätzen in jedem Land. Aufbau — 48 Stunden.',
+    box3_label:'Marke & IP', box3_text:'Wir bauen eine Kulturmarke auf, nicht nur ein Tourneeprodukt. Proprietärer Inhalt, Warenzeichen, Merchandising und digitale Rechte bilden alle langfristigen Vermögenswert.',
+    box4_label:'Ukrainische Marke', box4_text:'Angesichts des starken Interesses des Weltpublikums an ukrainischer Kultur und Kunst trägt das Projekt eine Kulturdiplomasiemission und öffnet Türen für staatliche und internationale Partnerschaften.',
+    box5_label:'Exit-Strategie', box5_text:'Mehrere Szenarien: Betriebsgewinn aus dem Tourneezyklus, Verkauf eines Anteils an einen strategischen Partner, Markteintritt über IPO eines Kulturholdings, Verkauf von Franchise-Lizenzen.',
+    quote_text:'Dies ist nicht nur ein Kulturprodukt — es ist eine strategische Investition in innovative Kunst mit hohem kommerziellem Potenzial. Classical Ballet Multimedia revolutioniert das klassische Ballett-Erlebnis und macht es lebendig und relevant für jedes Publikum.',
+    quote_attr:'Classical Ballet Multimedia · Ukraine',
+    contact_h2: 'Teil der Kunstrevolution<br>werden',
+    contact_p:'Wir suchen strategische Partner und Investoren, die unsere Mission teilen — klassisches Ballett zur Sprache der Zukunft zu machen. Kontaktieren Sie uns, um Kooperationsmöglichkeiten zu besprechen.',
+    contact_btn:'Schreiben Sie uns',
+    ci_phone:'Telefon', ci_geo:'Geografie', ci_geo_val:'Ukraine · Europa · Welttourneen', ci_docs:'Dokumente', ci_docs_val:'Investitionsmemorandum — auf Anfrage',
+    footer_copy:'© 2025 · Alle Rechte vorbehalten · Ukrainian Ballet Excellence',
+  },
+
+  fr: {
+    eyebrow: 'Export culturel ukrainien · 2026',
+    badge: '· Saison 2026 · Tournée Internationale ·',
+    hero_desc: 'Une fusion révolutionnaire de la <strong>chorégraphie classique</strong> et des technologies multimédias de pointe — un spectacle époustouflant qui réinvente le ballet.',
+    btn_promo: 'Voir la Bande-Annonce', btn_invest: 'Investir',
+    nav_promo: 'Promo', nav_about: 'À propos', nav_program: 'Programme', nav_tickets: 'Billets', nav_invest: 'Investissement', nav_contact: 'Contact', nav_cta: 'Devenir Partenaire',
+    sec_tickets: 'Billets',
+    tickets_h2: 'Prochaines<br>Représentations',
+    tickets_sub: 'Choisissez votre ville et achetez vos billets',
+    ticket_buy: 'Acheter un billet',
+    sec_promo: 'Vidéo Promo', sec_about: 'À propos', sec_program: 'Programme', sec_invest: 'Investissement', sec_audience: 'Public', sec_contact: 'Nous Contacter',
+    video_h2: 'Ressentez la Magie<br>de notre Spectacle',
+    video_sub: 'Bande-annonce officielle — Classical Ballet Multimedia',
+    about_h2: 'Le Classique Retrouve<br><em>une Nouvelle Vie</em>',
+    about_p1: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — un format révolutionnaire où le patrimoine ballet séculaire rencontre les technologies du futur. Des projections sur d\'immenses écrans LED s\'animent autour des danseurs, créant un environnement scénique vivant qui se transforme à chaque note de la musique de Tchaïkovski.',
+    about_p2: 'Les meilleurs solistes des théâtres européens et mondiaux, diplômés de la célèbre école de ballet ukrainienne — des artistes de premier plan dignes des meilleures scènes du monde.',
+    about_p3: 'Notre objectif est de rendre le ballet classique accessible aux nouvelles générations : palpitant, contemporain et inoubliable. Le Lac des Cygnes et Casse-Noisette deviennent des portes d\'entrée vers le monde du grand art pour des centaines de milliers de spectateurs dans le monde entier.',
+    stat1:'Productions iconiques du répertoire mondial', stat2:'Technologies multimédias de pointe', stat3:'École de ballet ukrainienne de renommée mondiale', stat4:'Potentiel de tournée illimité',
+    about_key_label:'Avantage clé',
+    about_key_text:'Un format unique sans concurrents : aucun autre projet ne combine ballet classique vivant avec un contenu multimédia de ce niveau sur une base de tournée permanente.',
+    prog_h2: 'Deux Chefs-d\'œuvre.<br>Une Révolution.',
+    tab1_label:'Casse-Noisette', tab2_label:'Le Lac des Cygnes', tab3_label:'Technologies',
+    t1c1h:'La Musique de Tchaïkovski', t1c1p:'La légendaire partition de Casse-Noisette — jouée en direct, amplifiée par un son spatial qui remplit chaque recoin de la salle.',
+    t1c2h:'Contenu Multimédia', t1c2p:'Contenu visuel original unique : des mondes féeriques prennent vie sur des écrans LED, créant une immersion totale dans l\'histoire de Marie et Casse-Noisette.',
+    t1c3h:'Effets Spéciaux', t1c3p:'Tempêtes de neige, transformations magiques, scènes de bataille — tout prend vie grâce à des effets spéciaux synchronisés et au mapping.',
+    t1c4h:'Solistes Mondiaux', t1c4p:'Artistes des plus grands opéras du monde et des principales troupes européennes, notamment le Teatro alla Scala, l\'Opéra d\'État de Vienne, le Royal Opera House et bien d\'autres.',
+    t1c5h:'École Ukrainienne', t1c5p:'L\'école de ballet de Kyiv est l\'une des meilleures au monde. Nos artistes portent cet héritage sur les plus grandes scènes de la planète.',
+    t1c6h:'Histoire Féerique', t1c6p:'Une histoire d\'enfance bien-aimée réinterprétée à travers le langage de la technologie moderne — accessible et captivante pour tout public.',
+    t2c1h:'Le Lac des Cygnes', t2c1p:'Le ballet le plus reconnu au monde dans une nouvelle lecture : la surface miroitante du lac, les reflets des cygnes — tout recréé par les technologies multimédias.',
+    t2c2h:'Narration Épique', t2c2p:'L\'histoire du Prince Siegfried et d\'Odette gagne une nouvelle dimension : les effets visuels amplifient le drame jusqu\'à la limite du possible.',
+    t2c3h:'Environnement Immersif', t2c3p:'Le public est immergé dans le monde du lac enchanté — des projections panoramiques à 270° englobent l\'ensemble de l\'espace scénique et de la salle.',
+    t2c4h:'Orchestre Vivant', t2c4p:'Un orchestre symphonique complet interprète la grande musique de Tchaïkovski — aucune bande sonore, uniquement du son vivant.',
+    t2c5h:'La Scène de Transformation', t2c5p:'La transformation finale d\'Odette — l\'apothéose du spectacle, unissant chorégraphie, lumière, son et projections en un moment cathartique.',
+    t2c6h:'Acclamation Critique', t2c6p:'Les productions Classical Ballet Multimedia reçoivent les meilleures notes de la presse mondiale comme contribution pionnière au développement du ballet.',
+    t3c1h:'Écrans LED', t3c1p:'Des panneaux LED 4K géants créent des décors vivants qui se transforment instantanément entre les scènes.',
+    t3c2h:'Contenu Original', t3c2p:'Un contenu vidéo unique est créé spécifiquement pour chaque production par une équipe des meilleurs motion designers et réalisateurs.',
+    t3c3h:'Son Spatial', t3c3p:'Un système de son surround 7.1+ est synchronisé avec l\'orchestre et le contenu vidéo — la musique entoure littéralement le public.',
+    t3c4h:'Conception Lumière', t3c4p:'Un système d\'éclairage intelligent avec des milliers de points de contrôle crée une atmosphère incomparable pour chaque scène.',
+    t3c5h:'Vidéo Mapping', t3c5p:'La technologie de projection sur des objets scéniques tridimensionnels transforme les décors en êtres vivants qui répondent aux mouvements des danseurs.',
+    t3c6h:'Production Mobile', t3c6p:'Tout l\'équipement est emballé dans un kit de transport compact — installation en 48 heures dans n\'importe quel lieu dans n\'importe quel pays.',
+    prod1_sub:'Édition Multimédia · P.I. Tchaïkovski', prod1_desc:'Un conte de Noël connu de tous, réinterprété à travers le prisme des technologies modernes. Le royaume magique des sucreries prend vie sur scène avec une beauté sans précédent. Recommandé pour toute la famille — une introduction idéale au ballet pour les jeunes spectateurs.',
+    prod2_sub:'Édition Multimédia · P.I. Tchaïkovski', prod2_desc:'Le plus grand ballet de tous les temps dans une incarnation entièrement nouvelle. Le mystérieux lac des cygnes, l\'amour fatal et le triomphe de l\'esprit sur les ténèbres — une histoire éternelle racontée dans le langage du XXIe siècle. Une production spectaculaire pour un public averti, révélant le ballet sous un angle inattendu.',
+    aud_h2: 'Qui assiste à<br>nos Représentations',
+    aud1t:'Familles', aud1p:'Des parents ouvrant à leurs enfants le monde de la musique classique à travers un langage contemporain',
+    aud2t:'Jeunes Adultes', aud2p:'Spectateurs de 18–35 ans découvrant pour la première fois la beauté de l\'art du ballet',
+    aud3t:'Connaisseurs', aud3p:'Amateurs fidèles de ballet cherchant de nouvelles expériences à partir de chefs-d\'œuvre familiers',
+    aud4t:'Entreprises', aud4p:'Public premium pour des événements d\'entreprise et des soirées de représentation',
+    inv_h2: 'Un Investissement Stratégique dans<br><span>l\'Art Innovant</span>',
+    inv_p: '<span style="font-family:\'Cinzel\', serif; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#f5f0e8; -webkit-text-fill-color:#f5f0e8;">Classical Ballet Multimedia</span> — ce n\'est pas seulement un produit culturel. C\'est un actif hautement commercial avec un positionnement unique, un modèle de monétisation clair et un immense potentiel inexploité sur le marché mondial.',
+    adv1:'Un format unique sans concurrents directs sur le marché mondial',
+    adv2:'Public très instruit et aisé — risque marketing minimal',
+    adv3:'Faibles coûts opérationnels lors de la mise à l\'échelle — la technologie s\'adapte à tout lieu',
+    adv4:'Quatre canaux de monétisation indépendants assurent la stabilité des revenus',
+    adv5:'Construction d\'une marque internationale pour l\'export culturel ukrainien',
+    adv6:'Contenu propriétaire protégé — barrière élevée à la réplication',
+    mon1:'Vente de Billets', mon2:'Sponsoring', mon3:'Contenu Multimédia', mon4:'Tournées Internationales', mon5:'Streaming en Ligne', mon6:'Programmes Éducatifs',
+    inv_cta:'Demander le Mémorandum d\'Investissement',
+    box1_label:'Marché', box1_text:'Le marché mondial des arts du spectacle est évalué à 28 milliards USD. Le segment multimédia est le plus en croissance, avec une croissance annuelle de 12 à 18 %. Nous sommes à l\'intersection du ballet, de la technologie et de l\'industrie événementielle.',
+    box2_label:'Mise à l\'échelle', box2_text:'Le système de production modulaire permet jusqu\'à 200+ représentations par an dans des salles de 500 à 15 000 places dans n\'importe quel pays. Installation — 48 heures.',
+    box3_label:'Marque & IP', box3_text:'Nous construisons une marque culturelle, pas seulement un produit de tournée. Le contenu propriétaire, les marques commerciales, le merchandising et les droits numériques constituent tous une valeur d\'actif à long terme.',
+    box4_label:'Marque Ukrainienne', box4_text:'Dans un contexte de fort intérêt du public mondial pour la culture et l\'art ukrainiens, le projet porte une mission de diplomatie culturelle, ouvrant des portes aux partenariats gouvernementaux et internationaux.',
+    box5_label:'Stratégie de Sortie', box5_text:'Plusieurs scénarios : bénéfice opérationnel du cycle de tournée, vente d\'une participation à un partenaire stratégique, entrée en bourse via l\'IPO d\'un holding culturel, vente de licences de franchise.',
+    quote_text:'Ce n\'est pas seulement un produit culturel — c\'est un investissement stratégique dans un art innovant à fort potentiel commercial. Classical Ballet Multimedia révolutionne l\'expérience du ballet classique, la rendant vivante et pertinente pour chaque spectateur.',
+    quote_attr:'Classical Ballet Multimedia · Ukraine',
+    contact_h2: 'Rejoignez la Révolution<br>de l\'Art',
+    contact_p:'Nous recherchons des partenaires stratégiques et des investisseurs qui partagent notre mission — faire du ballet classique le langage du futur. Contactez-nous pour discuter des opportunités de coopération.',
+    contact_btn:'Nous Écrire',
+    ci_phone:'Téléphone', ci_geo:'Géographie', ci_geo_val:'Ukraine · Europe · Tournées Mondiales', ci_docs:'Documents', ci_docs_val:'Mémorandum d\'investissement — sur demande',
+    footer_copy:'© 2025 · Tous droits réservés · Ukrainian Ballet Excellence',
+  }
+};
+
+var currentLang = 'ru';
+var menuOpen = false;
+var langPanelOpen = false;
+
+// ── LANG ──
+function toggleLangPanel() {
+  langPanelOpen = !langPanelOpen;
+  var panel = document.getElementById('navLangPanelMob');
+  if (!panel) return;
+  panel.style.display = langPanelOpen ? 'flex' : 'none';
+}
+
+function selectLang(lang) {
+  langPanelOpen = false;
+  var panel = document.getElementById('navLangPanelMob');
+  if (panel) panel.style.display = 'none';
+  setLang(lang);
+}
+
+// Keep compat aliases
+function selectNavLang(lang) { selectLang(lang); }
+function toggleNavLang() { toggleLangPanel(); }
+function toggleNavLangMob() { toggleLangPanel(); }
+
+function setLang(lang) {
+  currentLang = lang;
+  var label = lang.toUpperCase();
+
+  // Update labels
+  var ids = ['navLangLabel','navLangLabelMob'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.textContent = label;
+  }
+
+  // Update active lang buttons
+  var btns = document.querySelectorAll('.lang-btn,.lang-opt');
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].classList.toggle('active', btns[b].textContent.trim() === label);
+  }
+
+  // Apply translations
+  var t = i18n[lang];
+  if (!t) return;
+  var els = document.querySelectorAll('[data-i18n]');
+  for (var k = 0; k < els.length; k++) {
+    var key = els[k].getAttribute('data-i18n');
+    if (t[key] !== undefined) els[k].innerHTML = t[key];
+  }
+}
+
+// ── MENU ──
+function toggleMenu() {
+  var menu = document.getElementById('mobileMenu');
+  var btn = document.getElementById('hamburger');
+  if (!menu) return;
+  menuOpen = !menuOpen;
+  if (menuOpen) {
+    menu.style.display = 'flex';
+    menu.classList.add('open');
+    if (btn) btn.classList.add('open');
+  } else {
+    menu.style.display = 'none';
+    menu.classList.remove('open');
+    if (btn) btn.classList.remove('open');
+  }
+}
+
+function closeMobileMenu() {
+  menuOpen = false;
+  var menu = document.getElementById('mobileMenu');
+  var btn = document.getElementById('hamburger');
+  if (menu) { menu.style.display = 'none'; menu.classList.remove('open'); }
+  if (btn) btn.classList.remove('open');
+}
+
+// ── VIDEO ──
+function loadVideo() {
+  var iframe = document.getElementById('videoIframe');
+  var poster = document.getElementById('videoPoster');
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  var isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+  if (isIOS || isSafari) {
+    window.open('https://drive.google.com/file/d/1TvWeLOZem_xHRP2Fy4zkjQqOCqqw4dYZ/view','_blank');
+  } else {
+    if (iframe) { iframe.src = 'https://drive.google.com/file/d/1TvWeLOZem_xHRP2Fy4zkjQqOCqqw4dYZ/preview'; iframe.style.display = 'block'; }
+    if (poster) poster.style.display = 'none';
+  }
+}
+
+// ── TABS ──
+function switchTab(btn, id) {
+  var tabs = document.querySelectorAll('.prog-tab');
+  var panels = document.querySelectorAll('.prog-panel');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  for (var j = 0; j < panels.length; j++) panels[j].classList.remove('active');
+  btn.classList.add('active');
+  var p = document.getElementById(id);
+  if (p) p.classList.add('active');
+}
+
+// ── SMOOTH SCROLL ──
+function goTo(hash) {
+  closeMobileMenu();
+  var el = document.querySelector(hash);
+  if (el) el.scrollIntoView({behavior:'smooth'});
+}
+
+// ── CLOSE LANG ON OUTSIDE TAP ──
+document.addEventListener('click', function(e) {
+  if (langPanelOpen) {
+    var btn = document.getElementById('navLangBtnMob');
+    var panel = document.getElementById('navLangPanelMob');
+    if (btn && panel && !btn.contains(e.target) && !panel.contains(e.target)) {
+      langPanelOpen = false;
+      panel.style.display = 'none';
+    }
+  }
+});
+
+// ── CURSOR (desktop only) ──
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  var cur = document.getElementById('cursor');
+  var ring = document.getElementById('cursorRing');
+  if (cur && ring) {
+    var mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+    (function tick(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*0.13;ry+=(my-ry)*0.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
+  }
+}
+
+function revealAll() {}
+</script>
+</body>
+</html>
